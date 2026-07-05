@@ -15,7 +15,7 @@ package com.sulake.core.window.utils
       public static function fillTables(param1:Dictionary, param2:Dictionary = null) : void
       {
          var _loc3_:* = null;
-         param1["HabboWindowManagerCom_habbo_skin_button_tab_white_xml"] = const_94;
+         param1["null"] = const_94;
          param1["bound_to_parent_rect"] = const_81;
          param1["child_window"] = const_886;
          param1["embedded_controller"] = const_290;

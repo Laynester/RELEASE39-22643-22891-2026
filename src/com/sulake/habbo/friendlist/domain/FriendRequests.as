@@ -127,7 +127,7 @@ package com.sulake.habbo.friendlist.domain
          for each(_loc4_ in _loc2_)
          {
             Util.remove(var_445,_loc4_);
-            if(false)
+            if(var_349.view != null)
             {
                var_349.view.removeRequest(_loc4_);
             }

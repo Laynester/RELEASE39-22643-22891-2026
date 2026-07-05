@@ -319,8 +319,8 @@ package com.sulake.habbo.catalog
          {
             return;
          }
-         _mainContainer.visible = !!param1 ? true : !false;
-         if(false)
+         _mainContainer.visible = !!param1 ? true : !_mainContainer.visible;
+         if(_mainContainer.visible)
          {
             _mainContainer.activate();
          }
@@ -328,7 +328,7 @@ package com.sulake.habbo.catalog
          {
             var_198.events.dispatchEvent(new HabboToolbarShowMenuEvent(HabboToolbarShowMenuEvent.const_74,HabboToolbarIconEnum.CATALOGUE,_mainContainer));
          }
-         if(false)
+         if(_mainContainer.visible)
          {
             name_1.dispatchEvent(new Event(HabboCatalogTrackingEvent.HABBO_CATALOG_TRACKING_EVENT_OPEN));
             if(var_86 != null && getCurrentLayoutCode() == "recycler")
@@ -344,7 +344,7 @@ package com.sulake.habbo.catalog
                var_86.cancel();
             }
          }
-         setupInventoryForRecycler(false && false);
+         setupInventoryForRecycler(var_86.active && _mainContainer.visible);
       }
       
       private function createMainWindow() : void
@@ -536,13 +536,13 @@ package com.sulake.habbo.catalog
          {
             case Offer.const_307:
                _loc6_ = "${catalog.alert.notenough.credits.description}";
-               _loc4_ = 0 - param1.priceInCredits;
+               _loc4_ = var_180.credits - param1.priceInCredits;
                break;
             case Offer.const_473:
             case Offer.const_385:
                _loc6_ = "${catalog.alert.notenough.creditsandpixels.description}";
-               _loc4_ = 0 - param1.priceInCredits;
-               _loc5_ = 0 - param1.priceInPixels;
+               _loc4_ = var_180.credits - param1.priceInCredits;
+               _loc5_ = var_180.pixels - param1.priceInPixels;
                break;
             case Offer.const_391:
                _loc5_ = 0 - param1.priceInPixels;
@@ -899,7 +899,7 @@ package com.sulake.habbo.catalog
          _localization.registerParameter("catalog.purse.pixelbalance","balance",String(var_180.pixels));
          _localization.registerParameter("catalog.purse.clubdays","days",String(var_180.clubDays));
          _localization.registerParameter("catalog.purse.clubdays","months",String(var_180.clubPeriods));
-         if(false)
+         if(var_180.clubDays > 0)
          {
             return;
          }

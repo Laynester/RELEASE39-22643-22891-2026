@@ -29,7 +29,7 @@ package com.sulake.core.runtime
       
       public function ComponentContext(param1:Component, param2:uint = 0, param3:IAssetLibrary = null)
       {
-         super(this,param2 | 0,param3);
+         super(this,param2 | Component.COMPONENT_FLAG_CONTEXT,param3);
          var_267 = new Array();
          var_341 = new Array();
       }
@@ -101,6 +101,7 @@ package com.sulake.core.runtime
             if(_loc4_ == null)
             {
                error("Interface " + param1 + " still unavailabe!",true);
+               return;
             }
             _loc3_.receivers.pop()(param1,_loc4_);
             _loc6_++;
@@ -188,42 +189,42 @@ package com.sulake.core.runtime
          if(!disposed)
          {
             super.dispose();
-            if(var_267 != null)
+         if(var_267 != null)
+         {
+            _loc1_ = int(var_267.length);
+            while(_loc1_-- > 0)
             {
-               _loc1_ = 0;
-               while(_loc1_-- > 0)
-               {
-                  IUnknown(var_267.pop()).dispose();
-               }
-               var_267 = null;
+               IUnknown(var_267.pop()).dispose();
             }
-            if(var_341 != null)
+            var_267 = null;
+         }
+         if(var_341 != null)
+         {
+            _loc1_ = int(var_341.length);
+            while(_loc1_-- > 0)
             {
-               _loc1_ = 0;
-               while(_loc1_-- > 0)
-               {
-                  IDisposable(var_341.pop()).dispose();
-               }
-               var_341 = null;
+               IDisposable(var_341.pop()).dispose();
             }
-            if(var_230 != null)
+            var_341 = null;
+         }
+         if(var_230 != null)
+         {
+            _loc1_ = int(var_230.length);
+            while(_loc1_-- > 0)
             {
-               _loc1_ = 0;
-               while(_loc1_-- > 0)
-               {
-                  _loc2_ = var_230[0];
-                  removeLibraryLoader(_loc2_);
-                  _loc2_.dispose();
-               }
-               var_230 = null;
+               _loc2_ = var_230[0];
+               removeLibraryLoader(_loc2_);
+               _loc2_.dispose();
             }
+            var_230 = null;
+         }
          }
       }
       
       protected final function hasQueueForInterface(param1:IID) : Boolean
       {
          var _loc2_:String = getQualifiedClassName(param1);
-         var _loc3_:int = 0;
+         var _loc3_:int = int(var_341.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
@@ -240,7 +241,7 @@ package com.sulake.core.runtime
       {
          var _loc3_:* = null;
          var _loc2_:String = getQualifiedClassName(param1);
-         var _loc4_:int = 0;
+         var _loc4_:int = int(var_341.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc4_)
          {

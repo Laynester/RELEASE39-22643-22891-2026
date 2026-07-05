@@ -17,9 +17,9 @@ package com.sulake.habbo.avatar.structure.parts
       public function PartDefinition(param1:XML)
       {
          super();
-         var_1749 = String(param1["set-type"]);
-         var_1091 = String(param1["flipped-set-type"]);
-         _removeSetType = String(param1["remove-set-type"]);
+         var_1749 = String(param1.@["set-type"]);
+         var_1091 = String(param1.@["flipped-set-type"]);
+         _removeSetType = String(param1.@["remove-set-type"]);
          var_1090 = false;
       }
       

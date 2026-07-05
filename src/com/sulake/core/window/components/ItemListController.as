@@ -55,11 +55,11 @@ package com.sulake.core.window.components
          var_470 = 0;
          var_92 = 0;
          var_72 = 0;
-         param5 |= 0;
+         param5 |= WindowParam.const_43;
          _horizontal = param3 == WindowType.const_292;
          super(param1,param2,param3,param4,param5,param6,param7,param8,param9,param10,param11,param12);
          var _loc13_:Rectangle = new Rectangle(0,0,width,height);
-         _container = _context.create("_CONTAINER","",WindowType.const_272,WindowStyle.const_223,0 | 0 | 0 | 0,_loc13_,null,this,0,null,[WindowController.INTERNAL_CHILD_TAG,WindowController.EXCLUDE_CHILD_TAG]) as IWindowContainer;
+         _container = _context.create("_CONTAINER","",WindowType.const_272,WindowStyle.const_223,WindowParam.const_32 | WindowParam.const_43 | WindowParam.const_527 | WindowParam.const_94,_loc13_,null,this,0,null,[WindowController.INTERNAL_CHILD_TAG,WindowController.EXCLUDE_CHILD_TAG]) as IWindowContainer;
          _container.addEventListener(WindowEvent.const_46,containerEventHandler);
          _container.addEventListener(WindowEvent.const_417,containerEventHandler);
          _container.addEventListener(WindowEvent.const_319,containerEventHandler);
@@ -139,7 +139,7 @@ package com.sulake.core.window.components
       
       public function get scrollStepH() : Number
       {
-         return !!_horizontal ? Number(0 / numListItems) : Number(0);
+         return !!_horizontal ? Number(_container.width / numListItems) : Number(0.1 * _container.width);
       }
       
       public function setListItemIndex(param1:IWindow, param2:int) : void
@@ -149,7 +149,7 @@ package com.sulake.core.window.components
       
       public function get scrollStepV() : Number
       {
-         return !!_horizontal ? 0 : Number(0 / numListItems);
+         return !!_horizontal ? Number(0.1 * _container.height) : Number(_container.height / numListItems);
       }
       
       public function groupListItemsWithID(param1:uint, param2:Array, param3:Boolean = false) : uint
@@ -375,7 +375,7 @@ package com.sulake.core.window.components
          if(var_665 && !var_178 && _container)
          {
             var_178 = true;
-            _loc1_ = 0;
+            _loc1_ = numListItems;
             if(_horizontal)
             {
                var_92 = 0;
@@ -450,6 +450,7 @@ package com.sulake.core.window.components
             }
             _container.height = var_72;
             _container.width = var_92;
+            dispatchEvent(new WindowEvent(WindowEvent.const_46, this, null));
             var_178 = false;
          }
       }
@@ -490,8 +491,6 @@ package com.sulake.core.window.components
          var _loc3_:Boolean = super.update(param1,param2);
          switch(param2.type)
          {
-            case WindowNotifyEvent.const_406:
-               break;
             case WindowNotifyEvent.const_557:
                var_1224 = true;
                break;
@@ -546,7 +545,7 @@ package com.sulake.core.window.components
       
       public function get numListItems() : int
       {
-         return _container != null ? 0 : 0;
+         return _container != null ? _container.numChildren : 0;
       }
       
       public function destroyListItems() : void

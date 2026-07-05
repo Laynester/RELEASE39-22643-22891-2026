@@ -262,7 +262,7 @@ package com.sulake.habbo.room
       
       public function modifyWallItemData(param1:int, param2:int, param3:int, param4:String) : Boolean
       {
-         if(_roomEngine == null || true)
+         if(_roomEngine == null || _roomEngine.connection == null)
          {
             return false;
          }
@@ -292,7 +292,7 @@ package com.sulake.habbo.room
          {
             return;
          }
-         if(false)
+         if(_roomEngine.connection)
          {
             _roomEngine.connection.send(new MoveAvatarMessageComposer(param1,param2));
          }
@@ -300,7 +300,7 @@ package com.sulake.habbo.room
       
       private function useObject(param1:int, param2:int, param3:int, param4:String, param5:String) : void
       {
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.connection)
          {
             switch(param5)
             {
@@ -327,7 +327,7 @@ package com.sulake.habbo.room
          var _loc5_:* = null;
          var _loc6_:* = null;
          var _loc4_:int = param1.objectId;
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.connection)
          {
             switch(param1.type)
             {
@@ -373,7 +373,7 @@ package com.sulake.habbo.room
          }
          var _loc4_:int = _loc3_.id;
          var _loc5_:int = _loc3_.category;
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.connection)
          {
             _loc6_ = "";
             _loc7_ = 0;
@@ -401,7 +401,7 @@ package com.sulake.habbo.room
                _roomEngine.connection.send(new PlaceObjectMessageComposer(_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_));
             }
          }
-         if(_roomEngine && false)
+         if(_roomEngine && _roomEngine.events)
          {
             _roomEngine.events.dispatchEvent(new RoomEngineObjectEvent(RoomEngineObjectEvent.const_318,param1,param2,_loc4_,_loc5_));
          }
@@ -610,7 +610,7 @@ package com.sulake.habbo.room
       private function changeObjectState(param1:int, param2:int, param3:int, param4:String, param5:int, param6:Boolean) : void
       {
          var _loc7_:int = 0;
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.connection)
          {
             _loc7_ = _roomEngine.getRoomObjectCategory(param4);
             if(_loc7_ == RoomObjectCategoryEnum.const_35)
@@ -640,7 +640,7 @@ package com.sulake.habbo.room
          {
             return;
          }
-         var _loc4_:String = "null";
+         var _loc4_:String = RoomObjectOperationEnum.OBJECT_UNDEFINED;
          var _loc5_:SelectedRoomObjectData = getSelectedObjectData(param2,param3);
          if(_loc5_ != null)
          {
@@ -707,7 +707,7 @@ package com.sulake.habbo.room
       
       public function deleteWallItem(param1:int, param2:int, param3:int) : Boolean
       {
-         if(_roomEngine == null || true)
+         if(_roomEngine == null || _roomEngine.connection == null)
          {
             return false;
          }
@@ -722,7 +722,7 @@ package com.sulake.habbo.room
          {
             return;
          }
-         var _loc4_:String = "null";
+         var _loc4_:String = RoomObjectOperationEnum.OBJECT_UNDEFINED;
          var _loc5_:SelectedRoomObjectData = getSelectedObjectData(param2,param3);
          if(_loc5_ != null)
          {
@@ -839,7 +839,7 @@ package com.sulake.habbo.room
          {
             case RoomObjectOperationEnum.OBJECT_ROTATE_POSITIVE:
             case RoomObjectOperationEnum.OBJECT_ROTATE_NEGATIVE:
-               if(false)
+               if(_roomEngine.connection)
                {
                   if(param5 == RoomObjectOperationEnum.OBJECT_ROTATE_NEGATIVE)
                   {
@@ -859,7 +859,7 @@ package com.sulake.habbo.room
                }
                break;
             case RoomObjectOperationEnum.OBJECT_PICKUP:
-               if(false)
+               if(_roomEngine.connection)
                {
                   _roomEngine.connection.send(new PickupObjectMessageComposer(param3,param4));
                }
@@ -874,7 +874,7 @@ package com.sulake.habbo.room
             case RoomObjectOperationEnum.OBJECT_MOVE_TO:
                setObjectAlphaMultiplier(_loc6_,1);
                _roomEngine.removeObjectMoverIconSprite();
-               if(false)
+               if(_roomEngine.connection)
                {
                   if(param4 == RoomObjectCategoryEnum.const_35)
                   {
@@ -888,7 +888,7 @@ package com.sulake.habbo.room
                   {
                      _loc9_ = int(_loc6_.getDirection().x) % 360;
                      _loc11_ = _roomEngine.getLegacyGeometry(param1,param2);
-                     if(false && _loc11_)
+                     if(_roomEngine.connection && _loc11_)
                      {
                         _loc12_ = _loc11_.getOldLocationString(_loc6_.getLocation(),_loc9_);
                         if(_loc12_ != null)
@@ -910,7 +910,7 @@ package com.sulake.habbo.room
       private function handleObjectRoomAdEvent(param1:RoomObjectEvent, param2:int, param3:int) : void
       {
          var _loc7_:* = null;
-         if(_roomEngine == null || true || param1 == null)
+         if(_roomEngine == null || _roomEngine.events == null || param1 == null)
          {
             return;
          }
@@ -920,10 +920,10 @@ package com.sulake.habbo.room
          switch(param1.type)
          {
             case RoomObjectRoomAdEvent.const_306:
-               _loc7_ = "null";
+               _loc7_ = RoomEngineObjectEvent.const_368;
                break;
             case RoomObjectRoomAdEvent.const_267:
-               _loc7_ = "null";
+               _loc7_ = RoomEngineObjectEvent.const_338;
          }
          if(_loc7_ == null)
          {
@@ -993,7 +993,7 @@ package com.sulake.habbo.room
          {
             return;
          }
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.connection)
          {
             switch(param1.type)
             {
@@ -1116,7 +1116,7 @@ package com.sulake.habbo.room
          {
             return;
          }
-         var _loc4_:String = "null";
+         var _loc4_:String = RoomObjectOperationEnum.OBJECT_UNDEFINED;
          var _loc5_:SelectedRoomObjectData = getSelectedObjectData(param2,param3);
          if(_loc5_ != null)
          {

@@ -48,7 +48,7 @@ package com.sulake.habbo.messenger
       
       public function refreshHeader() : void
       {
-         if(false)
+         if(var_411.followingAllowed)
          {
             var_1300.enable();
          }
@@ -302,7 +302,7 @@ package com.sulake.habbo.messenger
          _loc3_["random"] = "" + Math.round(Math.random() * 100000000);
          if(var_131.isEmbeddedMinimailEnabled())
          {
-            if(false)
+            if(ExternalInterface.available)
             {
                ExternalInterface.call("FlashExternalInterface.openHabblet","minimail","#mail/compose/" + _loc3_["recipientid"] + "/" + _loc3_["random"] + "/");
             }

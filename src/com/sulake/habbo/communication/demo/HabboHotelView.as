@@ -16,23 +16,22 @@ package com.sulake.habbo.communication.demo
    import flash.events.Event;
    import flash.events.IEventDispatcher;
    import flash.net.URLRequest;
-   
+
    public class HabboHotelView implements IDisposable
    {
-       
-      
+
       private var _disposed:Boolean = false;
-      
+
       private var var_176:Function;
-      
+
       private var var_809:uint = 0;
-      
+
       private var var_659:IAssetLibrary;
-      
+
       private var _window:IWindowContainer;
-      
+
       private var name_1:IEventDispatcher;
-      
+
       public function HabboHotelView(param1:IHabboWindowManager, param2:IAssetLibrary, param3:IEventDispatcher)
       {
          var asset:IAsset = null;
@@ -47,26 +46,26 @@ package com.sulake.habbo.communication.demo
          name_1 = events;
          var array:Array = new Array();
          asset = assetLibrary.getAssetByName("hotel_view_window");
-         if(asset == null)
+         if (asset == null)
          {
             throw new Error("Missing asset; hotel view window layout!");
          }
          layout = XmlAsset(asset).content as XML;
-         if(layout)
+         if (layout)
          {
-            _window = windowManager.buildFromXML(layout,0) as IWindowContainer;
+            _window = windowManager.buildFromXML(layout, 0) as IWindowContainer;
             _window.rectangle = _window.desktop.rectangle;
-            _window.groupChildrenWithTag("bitmap",array,true);
-            for each(bmp in array)
+            _window.groupChildrenWithTag("bitmap", array, true);
+            for each (bmp in array)
             {
                result = bmp.properties.filter(function(param1:*, param2:int, param3:Array):Boolean
-               {
-                  return PropertyStruct(param1).key == "bitmap_asset_name";
-               });
-               if(result.length)
+                  {
+                     return PropertyStruct(param1).key == "bitmap_asset_name";
+                  });
+               if (result.length)
                {
                   asset = assetLibrary.getAssetByName(PropertyStruct(result[0]).value as String);
-                  if(asset && asset is BitmapDataAsset)
+                  if (asset && asset is BitmapDataAsset)
                   {
                      bmp.bitmap = BitmapDataAsset(asset).content as BitmapData;
                   }
@@ -74,163 +73,163 @@ package com.sulake.habbo.communication.demo
             }
          }
       }
-      
-      public function loadHotelViewImage(param1:String, param2:Function = null) : void
+
+      public function loadHotelViewImage(param1:String, param2:Function = null):void
       {
-         var _loc3_:AssetLoaderStruct = var_659.loadAssetFromFile("hotelview_png",new URLRequest(param1),"image/png");
-         if(param2 == null)
+         var _loc3_:AssetLoaderStruct = var_659.loadAssetFromFile("hotelview_png", new URLRequest(param1), "image/png");
+         if (param2 == null)
          {
-            _loc3_.addEventListener(AssetLoaderEvent.const_30,hotelViewLoadedHandler);
-            _loc3_.addEventListener(AssetLoaderEvent.const_45,hotelViewLoadedHandler);
+            _loc3_.addEventListener(AssetLoaderEvent.const_30, hotelViewLoadedHandler);
+            _loc3_.addEventListener(AssetLoaderEvent.const_45, hotelViewLoadedHandler);
          }
          else
          {
             var_176 = param2;
-            _loc3_.addEventListener(AssetLoaderEvent.const_30,hotelViewLoadedCallbackHandler);
-            _loc3_.addEventListener(AssetLoaderEvent.const_45,hotelViewLoadedCallbackHandler);
+            _loc3_.addEventListener(AssetLoaderEvent.const_30, hotelViewLoadedCallbackHandler);
+            _loc3_.addEventListener(AssetLoaderEvent.const_45, hotelViewLoadedCallbackHandler);
          }
          ++var_809;
       }
-      
-      private function bannerLoadedCallbackHandler(param1:AssetLoaderEvent) : void
+
+      private function bannerLoadedCallbackHandler(param1:AssetLoaderEvent):void
       {
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc2_:AssetLoaderStruct = param1.target as AssetLoaderStruct;
          var _loc3_:IAsset = var_659.getAssetByName(_loc2_.assetName);
-         if(param1.type == AssetLoaderEvent.const_45)
+         if (param1.type == AssetLoaderEvent.const_45)
          {
-            if(name_1 != null)
+            if (name_1 != null)
             {
                name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_56));
             }
          }
-         else if(param1.type == AssetLoaderEvent.const_30)
+         else if (param1.type == AssetLoaderEvent.const_30)
          {
-            if(name_1 != null)
+            if (name_1 != null)
             {
                name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_358));
             }
             _loc4_ = BitmapDataAsset(_loc3_).content as BitmapData;
-            if(_window && true)
+            if (Boolean(_window) && !_window.disposed)
             {
                _loc5_ = _window.findChildByName("banner_placeholder") as IBitmapWrapperWindow;
-               if(_loc5_)
+               if (_loc5_)
                {
                   _loc5_.bitmap = _loc4_;
                }
             }
-            if(var_176 != null)
+            if (var_176 != null)
             {
                var_176(_loc4_);
                var_176 = null;
             }
          }
-         _loc2_.removeEventListener(AssetLoaderEvent.const_30,bannerLoadedCallbackHandler);
-         _loc2_.removeEventListener(AssetLoaderEvent.const_45,bannerLoadedCallbackHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_30, bannerLoadedCallbackHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_45, bannerLoadedCallbackHandler);
       }
-      
-      private function hotelViewLoadedCallbackHandler(param1:AssetLoaderEvent) : void
+
+      private function hotelViewLoadedCallbackHandler(param1:AssetLoaderEvent):void
       {
          var _loc4_:* = null;
          var _loc2_:AssetLoaderStruct = param1.target as AssetLoaderStruct;
          var _loc3_:IAsset = var_659.getAssetByName(_loc2_.assetName);
-         if(param1.type == AssetLoaderEvent.const_45)
+         if (param1.type == AssetLoaderEvent.const_45)
          {
-            if(name_1 != null)
+            if (name_1 != null)
             {
                name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_56));
             }
          }
-         else if(param1.type == AssetLoaderEvent.const_30)
+         else if (param1.type == AssetLoaderEvent.const_30)
          {
-            if(name_1 != null)
+            if (name_1 != null)
             {
                name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_358));
             }
             _loc4_ = BitmapDataAsset(_loc3_).content as BitmapData;
-            if(_window && true)
+            if (Boolean(_window) && !_window.disposed)
             {
             }
-            if(var_176 != null)
+            if (var_176 != null)
             {
                var_176(_loc4_);
                var_176 = null;
             }
          }
-         _loc2_.removeEventListener(AssetLoaderEvent.const_30,hotelViewLoadedCallbackHandler);
-         _loc2_.removeEventListener(AssetLoaderEvent.const_45,hotelViewLoadedCallbackHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_30, hotelViewLoadedCallbackHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_45, hotelViewLoadedCallbackHandler);
       }
-      
-      public function loadBannerImage(param1:String, param2:Function) : void
+
+      public function loadBannerImage(param1:String, param2:Function):void
       {
-         var _loc3_:AssetLoaderStruct = var_659.loadAssetFromFile("hotel_view_banner_" + var_809,new URLRequest(param1),"image/png");
-         if(param2 == null)
-         {
-            _loc3_.addEventListener(AssetLoaderEvent.const_30,bannerLoadedHandler);
-            _loc3_.addEventListener(AssetLoaderEvent.const_45,bannerLoadedHandler);
-         }
-         else
-         {
-            if(name_1 != null)
-            {
-               name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_500));
-            }
-            var_176 = param2;
-            _loc3_.addEventListener(AssetLoaderEvent.const_30,bannerLoadedCallbackHandler);
-            _loc3_.addEventListener(AssetLoaderEvent.const_45,bannerLoadedCallbackHandler);
-         }
+         // var _loc3_:AssetLoaderStruct = var_659.loadAssetFromFile("hotel_view_banner_" + var_809, new URLRequest(param1), "image/png");
+         // if (param2 == null)
+         // {
+         // _loc3_.addEventListener(AssetLoaderEvent.const_30, bannerLoadedHandler);
+         // _loc3_.addEventListener(AssetLoaderEvent.const_45, bannerLoadedHandler);
+         // }
+         // else
+         // {
+         // if (name_1 != null)
+         // {
+         // name_1.dispatchEvent(new Event(HabboHotelViewEvent.const_500));
+         // }
+         // var_176 = param2;
+         // _loc3_.addEventListener(AssetLoaderEvent.const_30, bannerLoadedCallbackHandler);
+         // _loc3_.addEventListener(AssetLoaderEvent.const_45, bannerLoadedCallbackHandler);
+         // }
          ++var_809;
       }
-      
-      public function get disposed() : Boolean
+
+      public function get disposed():Boolean
       {
          return _disposed;
       }
-      
-      private function bannerLoadedHandler(param1:AssetLoaderEvent) : void
+
+      private function bannerLoadedHandler(param1:AssetLoaderEvent):void
       {
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc2_:AssetLoaderStruct = param1.target as AssetLoaderStruct;
          var _loc3_:IAsset = var_659.getAssetByName(_loc2_.assetName);
-         if(param1.type == AssetLoaderEvent.const_30)
+         if (param1.type == AssetLoaderEvent.const_30)
          {
             _loc4_ = BitmapDataAsset(_loc3_).content as BitmapData;
-            if(_window && true)
+            if (Boolean(_window) && !_window.disposed)
             {
                _loc5_ = _window.findChildByName("banner_placeholder") as IBitmapWrapperWindow;
-               if(_loc5_)
+               if (_loc5_)
                {
                   _loc5_.bitmap = _loc4_;
                }
             }
          }
-         _loc2_.removeEventListener(AssetLoaderEvent.const_30,bannerLoadedHandler);
-         _loc2_.removeEventListener(AssetLoaderEvent.const_45,bannerLoadedHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_30, bannerLoadedHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_45, bannerLoadedHandler);
       }
-      
-      public function hide() : void
+
+      public function hide():void
       {
-         if(_window && true)
+         if (Boolean(_window) && !_window.disposed)
          {
             _window.visible = false;
          }
       }
-      
-      private function hotelViewLoadedHandler(param1:AssetLoaderEvent) : void
+
+      private function hotelViewLoadedHandler(param1:AssetLoaderEvent):void
       {
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc2_:AssetLoaderStruct = param1.target as AssetLoaderStruct;
          var _loc3_:IAsset = var_659.getAssetByName(_loc2_.assetName);
-         if(param1.type == AssetLoaderEvent.const_30)
+         if (param1.type == AssetLoaderEvent.const_30)
          {
             _loc4_ = BitmapDataAsset(_loc3_).content as BitmapData;
-            if(_window && true)
+            if (Boolean(_window) && !_window.disposed)
             {
                _loc5_ = _window.findChildByTag("bitmap") as IBitmapWrapperWindow;
-               if(_loc5_ != null)
+               if (_loc5_ != null)
                {
                   _loc5_.width = _loc4_.width;
                   _loc5_.height = _loc4_.height;
@@ -238,23 +237,23 @@ package com.sulake.habbo.communication.demo
                }
             }
          }
-         _loc2_.removeEventListener(AssetLoaderEvent.const_30,hotelViewLoadedHandler);
-         _loc2_.removeEventListener(AssetLoaderEvent.const_45,hotelViewLoadedHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_30, hotelViewLoadedHandler);
+         _loc2_.removeEventListener(AssetLoaderEvent.const_45, hotelViewLoadedHandler);
       }
-      
-      public function show() : void
+
+      public function show():void
       {
-         if(_window && true)
+         if (Boolean(_window) && !_window.disposed)
          {
             _window.visible = true;
          }
       }
-      
-      public function dispose() : void
+
+      public function dispose():void
       {
-         if(!_disposed)
+         if (!_disposed)
          {
-            if(_window)
+            if (_window)
             {
                _window.dispose();
                _window = null;

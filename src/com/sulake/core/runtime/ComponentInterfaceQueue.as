@@ -39,7 +39,7 @@ package com.sulake.core.runtime
          {
             _isDisposed = true;
             var_1006 = null;
-            while(false)
+            while(var_684.length > 0)
             {
                var_684.pop();
             }

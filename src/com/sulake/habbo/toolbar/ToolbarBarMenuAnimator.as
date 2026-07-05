@@ -338,7 +338,7 @@ package com.sulake.habbo.toolbar
          while(_loc4_ < param2.length)
          {
             _loc3_ = param2[_loc4_];
-            if(true)
+            if(var_535[_loc3_] == null)
             {
                var_535[_loc3_] = new Array();
             }
@@ -407,8 +407,8 @@ package com.sulake.habbo.toolbar
          {
             if(var_461[_loc2_] == param1.window.name)
             {
-               _loc3_ = "null";
-               if(false)
+               _loc3_ = var_462[var_461.indexOf(param1.window.name)];
+               if(var_535[_loc3_] != null)
                {
                   _loc4_ = 0;
                   while(_loc4_ < var_535[_loc3_].length)
@@ -451,7 +451,7 @@ package com.sulake.habbo.toolbar
          var _loc7_:int = 0;
          while(_loc7_ < var_287.length)
          {
-            _loc2_ = _itemList["null"];
+            _loc2_ = _itemList[var_287[_loc7_]];
             if(_loc2_.active)
             {
                _loc3_ = _loc2_.window;

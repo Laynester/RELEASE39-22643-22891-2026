@@ -387,7 +387,7 @@ package com.sulake.habbo.communication.demo
       {
          if(var_165)
          {
-            if(true)
+            if(!var_165.disposed)
             {
                var_165.hide();
             }
@@ -398,7 +398,7 @@ package com.sulake.habbo.communication.demo
       {
          if(var_165)
          {
-            if(true)
+            if(!var_165.disposed)
             {
                var_165.show();
             }
@@ -604,7 +604,7 @@ package com.sulake.habbo.communication.demo
       
       private function onRoomSessionEnded(param1:RoomSessionEvent) : void
       {
-         if(true)
+         if(!var_36.sessionStarting)
          {
             showHotelView();
          }

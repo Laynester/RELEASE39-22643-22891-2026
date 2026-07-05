@@ -140,7 +140,7 @@ package com.sulake.habbo.tracking
             _loc5_.events.addEventListener(Component.COMPONENT_EVENT_RUNNING,onCoreRunning);
             var_144 = _loc5_;
             var_144.stateStorage[const_1189] = new Date().getTime().toString();
-            var_144.stateStorage[const_1226] = !true ? ExternalInterface.call("window.navigator.userAgent.toString") : "unknown";
+            var_144.stateStorage[const_1226] = ExternalInterface.available ? ExternalInterface.call("window.navigator.userAgent.toString") : "unknown";
             var_144.stateStorage[const_1154] = Capabilities.serverString;
             var_144.stateStorage[const_617] = false;
             var_144.stateStorage[const_817] = 0;
@@ -342,7 +342,7 @@ package com.sulake.habbo.tracking
       public function logError(param1:String) : void
       {
          Logger.log("logError(" + param1 + ")");
-         if(false)
+         if(ExternalInterface.available)
          {
             ExternalInterface.call("FlashExternalInterface.logError",param1);
          }
@@ -378,7 +378,7 @@ package com.sulake.habbo.tracking
             }
             if(_navigator)
             {
-               if(true)
+               if(!_navigator.disposed)
                {
                   _navigator.events.removeEventListener(HabboNavigatorTrackingEvent.HABBO_NAVIGATOR_TRACKING_EVENT_CLOSED,onNavigatorTrackingEvent);
                   _navigator.events.removeEventListener(HabboNavigatorTrackingEvent.HABBO_NAVIGATOR_TRACKING_EVENT_EVENTS,onNavigatorTrackingEvent);
@@ -407,7 +407,7 @@ package com.sulake.habbo.tracking
             }
             if(var_84)
             {
-               if(true)
+               if(!var_84.disposed)
                {
                   var_84.events.removeEventListener(HabboCatalogTrackingEvent.HABBO_CATALOG_TRACKING_EVENT_CLOSE,onCatalogTrackingEvent);
                   var_84.events.removeEventListener(HabboCatalogTrackingEvent.HABBO_CATALOG_TRACKING_EVENT_OPEN,onCatalogTrackingEvent);
@@ -417,7 +417,7 @@ package com.sulake.habbo.tracking
             }
             if(var_32)
             {
-               if(true)
+               if(!var_32.disposed)
                {
                   Component(var_32).events.removeEventListener(HabboInventoryTrackingEvent.HABBO_INVENTORY_TRACKING_EVENT_CLOSED,onInvetoryTrackingEvent);
                   Component(var_32).events.removeEventListener(HabboInventoryTrackingEvent.HABBO_INVENTORY_TRACKING_EVENT_FURNI,onInvetoryTrackingEvent);
@@ -431,7 +431,7 @@ package com.sulake.habbo.tracking
             }
             if(var_159)
             {
-               if(true)
+               if(!var_159.disposed)
                {
                   Component(var_159).events.removeEventListener(HabboFriendListTrackingEvent.HABBO_FRIENDLIST_TRACKIG_EVENT_CLOSED,onFriendlistTrackingEvent);
                   Component(var_159).events.removeEventListener(HabboFriendListTrackingEvent.HABBO_FRIENDLIST_TRACKIG_EVENT_FRIENDS,onFriendlistTrackingEvent);
@@ -444,7 +444,7 @@ package com.sulake.habbo.tracking
             }
             if(var_346)
             {
-               if(true)
+               if(!var_346.disposed)
                {
                   var_346.events.removeEventListener(HabboHelpTrackingEvent.HABBO_HELP_TRACKING_EVENT_CLOSED,onHelpTrackingEvent);
                   var_346.events.removeEventListener(HabboHelpTrackingEvent.HABBO_HELP_TRACKING_EVENT_DEFAULT,onHelpTrackingEvent);
@@ -599,7 +599,7 @@ package com.sulake.habbo.tracking
          trackLoginStep(HabboLoginTrackingStep.const_15);
          if(var_144 != null)
          {
-            var_144.events.removeEventListener(HabboLoginTrackingStep.const_15,onCoreRunning);
+            var_144.events.removeEventListener(Component.COMPONENT_EVENT_RUNNING,onCoreRunning);
          }
       }
       
@@ -675,7 +675,7 @@ package com.sulake.habbo.tracking
             return;
          }
          Logger.log("* Track Login Step: " + param1);
-         if(false)
+         if(ExternalInterface.available)
          {
             if(param2 != null)
             {
@@ -767,7 +767,7 @@ package com.sulake.habbo.tracking
       public function track(param1:String, param2:String, param3:Array = null) : void
       {
          Logger.log("track(" + param1 + ", " + param2 + ", " + param3 + ")");
-         if(false)
+         if(ExternalInterface.available)
          {
             ExternalInterface.call("FlashExternalInterface.track",param1,param2,param3 == null ? [] : param3);
          }

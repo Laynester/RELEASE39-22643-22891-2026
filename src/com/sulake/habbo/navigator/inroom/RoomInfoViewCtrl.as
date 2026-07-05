@@ -151,7 +151,7 @@ package com.sulake.habbo.navigator.inroom
             return;
          }
          var_603.text = param1.roomName;
-         var_603.height = NaN;
+         var_603.height = var_603.textHeight + 5;
          _ownerName.text = param1.ownerName;
          var_727.text = param1.description;
          var_858.refreshTags(var_316,param1.tags);
@@ -289,7 +289,7 @@ package com.sulake.habbo.navigator.inroom
          Util.moveChildrenToColumn(var_275,["room_details","room_buttons"],0,2);
          var_275.height = Util.getLowestPoint(var_275);
          var_275.visible = true;
-         Logger.log("XORP: undefined, undefined, undefined, undefined, undefined");
+         Logger.log("XORP: " + var_316.visible + ", " + var_1078.visible + ", " + var_597.visible + ", " + var_597.rectangle + ", " + var_275.rectangle);
       }
       
       private function onCloseButtonClick(param1:WindowEvent, param2:IWindow) : void
@@ -358,7 +358,7 @@ package com.sulake.habbo.navigator.inroom
          {
             var_245.visible = false;
          }
-         Logger.log("EVENT: undefined, undefined");
+         Logger.log("EVENT: " + var_245.visible + ", " + var_245.rectangle);
       }
       
       public function startEventEdit() : void
@@ -404,9 +404,9 @@ package com.sulake.habbo.navigator.inroom
             return;
          }
          var_892.text = _navigator.getPublicSpaceName(param1.unitPropertySet,param1.worldId);
-         var_892.height = NaN;
+         var_892.height = var_892.textHeight + 5;
          var_1082.text = _navigator.getPublicSpaceDesc(param1.unitPropertySet,param1.worldId);
-         var_1082.height = NaN;
+         var_1082.height = var_1082.textHeight + 5;
          Util.moveChildrenToColumn(var_597,["public_space_name","public_space_desc"],var_892.y,0);
          var_597.visible = true;
          var_597.height = Math.max(86,Util.getLowestPoint(var_597));
@@ -432,7 +432,7 @@ package com.sulake.habbo.navigator.inroom
       
       private function refreshEmbed() : void
       {
-         var _loc1_:* = _navigator.configuration.getKey("embed.showInRoomInfo","IssueListView") == "AnimationAction";
+         var _loc1_:* = _navigator.configuration.getKey("embed.showInRoomInfo","false") == "true";
          if(_loc1_ && true && true && true)
          {
             var_729.visible = true;
@@ -522,10 +522,10 @@ package com.sulake.habbo.navigator.inroom
          Util.moveChildrenToRow(var_1725,["owner_caption","owner_name"],var_894.x,var_894.y,3);
          var_730.width = var_730.textWidth;
          Util.moveChildrenToRow(var_1724,["rating_caption","rating_txt"],var_730.x,var_730.y,3);
-         var_1083.height = NaN;
+         var_1083.height = var_1083.textHeight + 5;
          Util.moveChildrenToColumn(var_729,["embed_info_txt","embed_src_txt"],var_1083.y,2);
          var_729.height = Util.getLowestPoint(var_729) + 5;
-         var_2078 = NaN;
+         var_2078 = _window.y + _window.height;
       }
       
       private function refreshEventDetails(param1:RoomEventData) : void
@@ -556,8 +556,8 @@ package com.sulake.habbo.navigator.inroom
          refreshEmbed();
          Util.moveChildrenToColumn(this._window,["room_info","event_info","embed_info"],0,2);
          _window.height = Util.getLowestPoint(_window);
-         _window.y = _window.desktop.height - 0 - 5;
-         Logger.log("MAIN: undefined, undefined, undefined");
+         _window.y = _window.desktop.height - _window.height - 5;
+         Logger.log("MAIN: " + var_275.rectangle + ", " + var_245.rectangle + ", " + _window.rectangle);
       }
       
       private function onRoomSettingsClick(param1:WindowEvent, param2:IWindow) : void

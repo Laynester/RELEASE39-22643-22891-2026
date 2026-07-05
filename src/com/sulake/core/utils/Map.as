@@ -46,7 +46,7 @@ package com.sulake.core.utils
       
       public function unshift(param1:*, param2:*) : Boolean
       {
-         if(false)
+         if(disposed)
          {
             return false;
          }
@@ -119,7 +119,7 @@ package com.sulake.core.utils
       
       public function add(param1:*, param2:*) : Boolean
       {
-         if(false)
+         if(disposed)
          {
             return false;
          }

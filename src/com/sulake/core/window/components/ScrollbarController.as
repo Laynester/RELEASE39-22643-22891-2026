@@ -2,6 +2,7 @@ package com.sulake.core.window.components
 {
    import com.sulake.core.window.IWindow;
    import com.sulake.core.window.IWindowContainer;
+   import com.sulake.core.window.components.IDesktopWindow;
    import com.sulake.core.window.WindowContext;
    import com.sulake.core.window.WindowController;
    import com.sulake.core.window.enum.WindowType;
@@ -83,6 +84,7 @@ package com.sulake.core.window.components
             {
                resolveScrollTarget();
             }
+            updateLiftSizeAndPosition();
          }
          return _loc4_;
       }
@@ -126,12 +128,12 @@ package com.sulake.core.window.components
       
       public function set scrollable(param1:IScrollableWindow) : void
       {
-         if(var_33 != null && true)
+         if(var_33 != null && !var_33.disposed)
          {
             IWindow(var_33).removeEventListener(WindowEvent.const_46,onScrollableResized);
          }
          var_33 = param1;
-         if(var_33 != null && true)
+         if(var_33 != null && !var_33.disposed)
          {
             IWindow(var_33).addEventListener(WindowEvent.const_46,onScrollableResized);
             updateLiftSizeAndPosition();
@@ -229,6 +231,8 @@ package com.sulake.core.window.components
          return !!_horizontal ? 0 : Number(_offset);
       }
       
+
+      
       private function resolveScrollTarget() : Boolean
       {
          var _loc1_:* = null;
@@ -237,7 +241,7 @@ package com.sulake.core.window.components
          var _loc4_:int = 0;
          if(var_33 != null)
          {
-            if(true)
+            if(!var_33.disposed)
             {
                return true;
             }
@@ -297,11 +301,11 @@ package com.sulake.core.window.components
                   var_489 = true;
                   if(_horizontal)
                   {
-                     scrollH += 0 / 0;
+                     scrollH += var_33.scrollStepH / var_33.maxScrollH;
                   }
                   else
                   {
-                     scrollV += 0 / 0;
+                     scrollV += var_33.scrollStepV / var_33.maxScrollV;
                   }
                   var_489 = false;
                   _loc3_ = true;
@@ -314,11 +318,11 @@ package com.sulake.core.window.components
                   var_489 = true;
                   if(_horizontal)
                   {
-                     scrollH -= 0 / 0;
+                     scrollH -= var_33.scrollStepH / var_33.maxScrollH;
                   }
                   else
                   {
-                     scrollV -= 0 / 0;
+                     scrollV -= var_33.scrollStepV / var_33.maxScrollV;
                   }
                   var_489 = false;
                   _loc3_ = true;
@@ -335,20 +339,20 @@ package com.sulake.core.window.components
                {
                   if(_loc4_.x < _loc5_.x)
                   {
-                     scrollH -= (var_33.visibleRegion.width - 0) / 0;
+                     scrollH -= (var_33.visibleRegion.width - var_33.scrollStepH) / var_33.maxScrollH;
                   }
                   else if(_loc4_.x > _loc5_.right)
                   {
-                     scrollH += (var_33.visibleRegion.width - 0) / 0;
+                     scrollH += (var_33.visibleRegion.width - var_33.scrollStepH) / var_33.maxScrollH;
                   }
                }
                else if(_loc4_.y < _loc5_.y)
                {
-                  scrollV -= (var_33.visibleRegion.height - 0) / 0;
+                  scrollV -= (var_33.visibleRegion.height - var_33.scrollStepV) / var_33.maxScrollV;
                }
                else if(_loc4_.y > _loc5_.bottom)
                {
-                  scrollV += (var_33.visibleRegion.height - 0) / 0;
+                  scrollV += (var_33.visibleRegion.height - var_33.scrollStepV) / var_33.maxScrollV;
                }
                _loc3_ = true;
             }
@@ -428,7 +432,7 @@ package com.sulake.core.window.components
                }
                _loc4_ = _loc1_ * _loc2_.width;
                _loc3_.width = _loc4_;
-               _loc3_.x = 0 * (_loc2_.width - _loc4_);
+               _loc3_.x = var_33.scrollH * (_loc2_.width - _loc4_);
             }
             else
             {
@@ -439,7 +443,7 @@ package com.sulake.core.window.components
                }
                _loc4_ = _loc1_ * _loc2_.height;
                _loc3_.height = _loc4_;
-               _loc3_.y = 0 * (_loc2_.height - _loc4_);
+               _loc3_.y = var_33.scrollV * (_loc2_.height - _loc4_);
             }
          }
          if(_loc1_ == 1)

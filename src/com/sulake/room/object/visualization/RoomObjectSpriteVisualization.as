@@ -166,15 +166,15 @@ package com.sulake.room.object.visualization
          var _loc1_:* = null;
          if(var_169 != null)
          {
-            while(false)
+         while(var_169.length > 0)
+         {
+            _loc1_ = var_169[0] as RoomObjectSprite;
+            if(_loc1_ != null)
             {
-               _loc1_ = var_169[0] as RoomObjectSprite;
-               if(_loc1_ != null)
-               {
-                  _loc1_.dispose();
-               }
-               var_169.pop();
+               _loc1_.dispose();
             }
+            var_169.pop();
+         }
             var_169 = null;
          }
          var_254 = null;
@@ -186,7 +186,7 @@ package com.sulake.room.object.visualization
          var _loc2_:* = null;
          while(var_169.length > param1)
          {
-            _loc2_ = var_169["-1"] as RoomObjectSprite;
+            _loc2_ = var_169[var_169.length - 1] as RoomObjectSprite;
             if(_loc2_ != null)
             {
                _loc2_.dispose();

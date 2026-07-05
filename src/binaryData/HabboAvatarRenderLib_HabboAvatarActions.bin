@@ -21,6 +21,8 @@
 	<!-- Hand actions -->
 	<action  id="UseItem" state="usei" precedence="200" geometrytype="vertical" activepartset="handRight" assetpartdefinition="drk" prevents="dance">
 		<param id="default" value="1"/>
+		<param id="1" value="6"/>
+		<param id="2" value="6"/>
 		<param id="3" value="2"/>
 		<param id="4" value="3"/>
 		<param id="8" value="6"/>
@@ -33,6 +35,7 @@
 		<param id="15" value="6"/>
 		<param id="16" value="6"/>
 		<param id="17" value="6"/>
+		<param id="18" value="1"/>
 		<param id="19" value="5"/>
 		<param id="20" value="75"/>
 		<param id="21" value="4"/>
@@ -59,6 +62,84 @@
 		<param id="42" value="48"/>
 		<param id="43" value="55"/>
 		<param id="44" value="56"/>
+		<param id="45" value="57"/>
+		<param id="46" value="58"/>
+		<param id="47" value="59"/>
+		<param id="48" value="60"/>
+		<param id="49" value="61"/>
+		<param id="50" value="62"/>
+		<param id="51" value="63"/>
+		<param id="52" value="64"/>
+		<param id="53" value="65"/>
+		<param id="54" value="66"/>
+		<param id="55" value="67"/>
+		<param id="56" value="64"/>
+		<param id="57" value="43"/>
+		<param id="58" value="68"/>
+		<param id="59" value="69"/>
+		<param id="60" value="70"/>
+		<param id="61" value="71"/>
+		<param id="62" value="72"/>
+		<param id="63" value="73"/>
+		<param id="64" value="44"/>
+		<param id="65" value="74"/>
+		<param id="66" value="75"/>
+		<param id="67" value="92"/>
+		<param id="68" value="93"/>
+		<param id="69" value="94"/>
+		<param id="70" value="105"/>
+		<param id="71" value="106"/>
+		<param id="72" value="109"/>
+		<param id="73" value="126"/>
+		<param id="74" value="127"/>
+		<param id="75" value="128"/>
+		<param id="76" value="129"/>
+		<param id="77" value="130"/>
+		<param id="79" value="132"/>
+		<param id="80" value="133"/>
+		<param id="81" value="134"/>
+		<param id="82" value="136"/>
+		<param id="83" value="137"/>
+		<param id="84" value="139"/>
+		<!-- <param id="default" value="1"/> -->
+		<!-- <param id="3" value="2"/> -->
+		<!-- <param id="4" value="3"/> -->
+		<!-- <param id="8" value="6"/> -->
+		<!-- <param id="9" value="6"/> -->
+		<!-- <param id="10" value="6"/> -->
+		<!-- <param id="11" value="6"/> -->
+		<!-- <param id="12" value="6"/> -->
+		<!-- <param id="13" value="6"/> -->
+		<!-- <param id="14" value="6"/> -->
+		<!-- <param id="15" value="6"/> -->
+		<!-- <param id="16" value="6"/> -->
+		<!-- <param id="17" value="6"/> -->
+		<!-- <param id="19" value="5"/> -->
+		<!-- <param id="20" value="75"/> -->
+		<!-- <param id="21" value="4"/> -->
+		<!-- <param id="22" value="7"/> -->
+		<!-- <param id="23" value="8"/> -->
+		<!-- <param id="24" value="667"/> -->
+		<!-- <param id="25" value="9"/> -->
+		<!-- <param id="26" value="33"/> -->
+		<!-- <param id="27" value="6"/> -->
+		<!-- <param id="28" value="42"/> -->
+		<!-- <param id="29" value="43"/> -->
+		<!-- <param id="30" value="44"/> -->
+		<!-- <param id="31" value="45"/> -->
+		<!-- <param id="32" value="45"/> -->
+		<!-- <param id="33" value="5"/> -->
+		<!-- <param id="34" value="46"/> -->
+		<!-- <param id="35" value="47"/> -->
+		<!-- <param id="36" value="50"/> -->
+		<!-- <param id="37" value="51"/> -->
+		<!-- <param id="38" value="52"/> -->
+		<!-- <param id="39" value="53"/> -->
+		<!-- <param id="40" value="54"/> -->
+		<!-- <param id="41" value="6"/> -->
+		<!-- <param id="42" value="48"/> -->
+		<!-- <param id="43" value="55"/> -->
+		<!-- <param id="44" value="56"/> -->
 	</action>
 	<action  id="CarryItem" state="cri" precedence="205" geometrytype="vertical" activepartset="handRight" assetpartdefinition="crr" prevents="dance">
 		<param id="default" value="1"/>
@@ -100,6 +181,131 @@
 		<param id="42" value="48"/>
 		<param id="43" value="55"/>
 		<param id="44" value="56"/>
+		<param id="45" value="57"/>
+		<param id="46" value="58"/>
+		<param id="47" value="59"/>
+		<param id="48" value="60"/>
+		<param id="49" value="61"/>
+		<param id="50" value="62"/>
+		<param id="51" value="63"/>
+		<param id="52" value="64"/>
+		<param id="53" value="65"/>
+		<param id="54" value="66"/>
+		<param id="55" value="67"/>
+		<param id="56" value="64"/>
+		<param id="57" value="43"/>
+		<param id="58" value="68"/>
+		<param id="59" value="69"/>
+		<param id="60" value="70"/>
+		<param id="61" value="71"/>
+		<param id="62" value="72"/>
+		<param id="63" value="73"/>
+		<param id="64" value="44"/>
+		<param id="65" value="74"/>
+		<param id="66" value="75"/>
+		<param id="67" value="92"/>
+		<param id="68" value="93"/>
+		<param id="69" value="94"/>
+		<param id="70" value="105"/>
+		<param id="71" value="106"/>
+		<param id="72" value="109"/>
+		<param id="73" value="126"/>
+		<param id="74" value="127"/>
+		<param id="75" value="128"/>
+		<param id="76" value="129"/>
+		<param id="77" value="130"/>
+		<param id="79" value="132"/>
+		<param id="80" value="133"/>
+		<param id="81" value="134"/>
+		<param id="82" value="136"/>
+		<param id="83" value="137"/>
+		<param id="84" value="139"/>
+
+		<param id="1000" value="76"/>
+		<param id="1001" value="77"/>
+		<param id="1002" value="78"/>
+		<param id="1003" value="79"/>
+		<param id="1004" value="80"/>
+		<param id="1005" value="81"/>
+		<param id="1006" value="82"/>
+		<param id="1007" value="83"/>
+		<param id="1008" value="84"/>
+		<param id="1009" value="85"/>
+		<param id="1011" value="87"/>
+
+		<param id="1013" value="89"/>
+		<param id="1014" value="90"/>
+		<param id="1015" value="91"/>
+		<param id="1019" value="95"/>
+
+		<param id="1021" value="97"/>
+		<param id="1022" value="98"/>
+		<param id="1023" value="99"/>
+		<param id="1024" value="100"/>
+		<param id="1025" value="101"/>
+		<param id="1026" value="102"/>
+		<param id="1027" value="103"/>
+		<param id="1028" value="107"/>
+		<param id="1029" value="108"/>
+		<param id="1030" value="110"/>
+		<param id="1031" value="111"/>
+		<param id="1032" value="112"/>
+		<param id="1033" value="113"/>
+		<param id="1034" value="114"/>
+		<param id="1035" value="115"/>
+		<param id="1036" value="116"/>
+		<param id="1037" value="117"/>
+		<param id="1038" value="118"/>
+		<param id="1039" value="119"/>
+		<param id="1040" value="120"/>
+		<param id="1041" value="121"/>
+		<param id="1042" value="122"/>
+		<param id="1043" value="123"/>
+		<param id="1044" value="124"/>
+		<param id="1045" value="125"/>
+		<param id="1046" value="131"/>
+		<param id="1047" value="135"/>
+		<param id="1048" value="138"/>
+		<param id="1049" value="140"/>
+		<!-- <param id="default" value="1"/> -->
+		<!-- <param id="3" value="2"/> -->
+		<!-- <param id="4" value="3"/> -->
+		<!-- <param id="8" value="6"/> -->
+		<!-- <param id="9" value="6"/> -->
+		<!-- <param id="10" value="6"/> -->
+		<!-- <param id="11" value="6"/> -->
+		<!-- <param id="12" value="6"/> -->
+		<!-- <param id="13" value="6"/> -->
+		<!-- <param id="14" value="6"/> -->
+		<!-- <param id="15" value="6"/> -->
+		<!-- <param id="16" value="6"/> -->
+		<!-- <param id="17" value="6"/> -->
+		<!-- <param id="19" value="5"/> -->
+		<!-- <param id="20" value="75"/> -->
+		<!-- <param id="21" value="4"/> -->
+		<!-- <param id="22" value="7"/> -->
+		<!-- <param id="23" value="8"/> -->
+		<!-- <param id="24" value="667"/> -->
+		<!-- <param id="25" value="9"/> -->
+		<!-- <param id="26" value="33"/> -->
+		<!-- <param id="27" value="6"/> -->
+		<!-- <param id="28" value="42"/> -->
+		<!-- <param id="29" value="43"/> -->
+		<!-- <param id="30" value="44"/> -->
+		<!-- <param id="31" value="45"/> -->
+		<!-- <param id="32" value="45"/> -->
+		<!-- <param id="33" value="5"/> -->
+		<!-- <param id="34" value="46"/> -->
+		<!-- <param id="35" value="47"/> -->
+		<!-- <param id="36" value="50"/> -->
+		<!-- <param id="37" value="51"/> -->
+		<!-- <param id="38" value="52"/> -->
+		<!-- <param id="39" value="53"/> -->
+		<!-- <param id="40" value="54"/> -->
+		<!-- <param id="41" value="6"/> -->
+		<!-- <param id="42" value="48"/> -->
+		<!-- <param id="43" value="55"/> -->
+		<!-- <param id="44" value="56"/> -->
 	</action>
 	
 	<!-- Face actions -->

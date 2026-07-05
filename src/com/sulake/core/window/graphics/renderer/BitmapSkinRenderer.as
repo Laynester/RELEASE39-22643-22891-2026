@@ -87,8 +87,8 @@ package com.sulake.core.window.graphics.renderer
          if(_loc7_ == null)
          {
             Logger.log("LAYOUT NULL " + param4);
-            _loc7_ = _layoutsByState["null"];
-            _loc8_ = var_296["null"];
+            _loc7_ = _layoutsByState[WindowState.const_75];
+            _loc8_ = var_296[WindowState.const_75];
          }
          _loc9_ = uint(_loc7_.numChildren);
          if(_loc7_ != null && _loc9_ > 0)
@@ -219,7 +219,7 @@ package com.sulake.core.window.graphics.renderer
       
       override public function isStateDrawable(param1:uint) : Boolean
       {
-         return false;
+         return var_296[param1] != null;
       }
       
       private function drawBorders(param1:BitmapData, param2:Rectangle, param3:uint) : void

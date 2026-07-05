@@ -156,7 +156,7 @@ package com.sulake.core.window.components
       
       public function set selection(param1:int) : void
       {
-         if(param1 > -1)
+         if(param1 > var_416.length - 1)
          {
             throw new Error("Menu selection index out of range!");
          }
@@ -243,7 +243,7 @@ package com.sulake.core.window.components
       public function populate(param1:Array) : void
       {
          var_415 = -1;
-         while(false)
+         while(var_416.length > 0)
          {
             var_416.pop();
          }
@@ -276,7 +276,7 @@ package com.sulake.core.window.components
                var_128 = null;
             }
             var_491 = false;
-            getTitleText().text = var_415 < var_416.length && var_415 > -1 ? "null" : caption;
+            getTitleText().text = var_415 < var_416.length && var_415 > -1 ? var_416[var_415] : caption;
          }
       }
    }

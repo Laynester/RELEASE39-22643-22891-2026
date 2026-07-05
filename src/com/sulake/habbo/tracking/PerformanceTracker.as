@@ -56,7 +56,7 @@ package com.sulake.habbo.tracking
          var_1861 = Capabilities.version;
          var_1863 = Capabilities.os;
          var_1174 = Capabilities.isDebugger;
-         var_1862 = !true ? ExternalInterface.call("window.navigator.userAgent.toString") : "unknown";
+         var_1862 = ExternalInterface.available ? ExternalInterface.call("window.navigator.userAgent.toString") : "unknown";
          var_1379 = new GarbageMonitor();
          updateGarbageMonitor();
          var_1134 = getTimer();

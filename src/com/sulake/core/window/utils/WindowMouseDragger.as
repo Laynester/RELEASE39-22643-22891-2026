@@ -16,7 +16,7 @@ package com.sulake.core.window.utils
          _mouse.x = param1;
          _mouse.y = param2;
          getMousePositionRelativeTo(_window,_mouse,var_472);
-         _window.offset(0 - 0,0 - 0);
+         _window.offset(var_472.x - _offset.x,var_472.y - _offset.y);
       }
    }
 }

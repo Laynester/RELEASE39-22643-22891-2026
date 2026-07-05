@@ -20,7 +20,7 @@ package com.sulake.core.communication.util
       {
          var _loc1_:int = 0;
          var_652.position = 0;
-         if(false)
+         if(var_652.length >= 2)
          {
             _loc1_ = var_652.readShort();
             var_652.position = 0;

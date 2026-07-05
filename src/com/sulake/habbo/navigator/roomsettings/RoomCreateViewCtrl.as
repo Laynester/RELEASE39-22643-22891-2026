@@ -161,7 +161,7 @@ package com.sulake.habbo.navigator.roomsettings
          var _loc5_:* = null;
          var _loc6_:* = null;
          var _loc7_:* = null;
-         while(false)
+         while(_list.numListItems > 0)
          {
             _loc5_ = _list.removeListItemAt(0);
             _loc5_.destroy();

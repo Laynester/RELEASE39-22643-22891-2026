@@ -16,10 +16,10 @@ package com.sulake.core.window.utils
       {
          var _loc3_:int = 0;
          var _loc4_:int = 0;
-         if(true)
+         if(_working && _window != null)
          {
-            _loc3_ = !!(var_979 & 0) ? int(param1 - 0) : 0;
-            _loc4_ = !!(var_979 & 0) ? int(param2 - 0) : 0;
+            _loc3_ = !!(var_979 & WindowParam.const_182) ? int(param1 - _mouse.x) : 0;
+            _loc4_ = !!(var_979 & WindowParam.const_204) ? int(param2 - _mouse.y) : 0;
             _window.scale(_loc3_,_loc4_);
          }
       }

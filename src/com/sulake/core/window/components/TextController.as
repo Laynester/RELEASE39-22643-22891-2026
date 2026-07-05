@@ -60,7 +60,7 @@ package com.sulake.core.window.components
             _field.mouseWheelEnabled = false;
          }
          super(param1,param2,param3,param4,param5,param6,param7,param8,param9,param10,param11,param12);
-         if(true)
+         if(_field.autoSize == TextFieldAutoSize.NONE)
          {
             _field.width = param7.width;
             _field.height = param7.height;
@@ -157,7 +157,7 @@ package com.sulake.core.window.components
       private static function setAutoSize(param1:TextController, param2:String) : void
       {
          param1.var_468 = param2;
-         param1._field.autoSize = param2 != TextFieldAutoSize.NONE ? "null" : TextFieldAutoSize.NONE;
+         param1._field.autoSize = param2 != TextFieldAutoSize.NONE ? TextFieldAutoSize.LEFT : TextFieldAutoSize.NONE;
          param1.refreshTextImage();
       }
       
@@ -273,6 +273,22 @@ package com.sulake.core.window.components
       
       private static function setEmbedFonts(param1:TextController, param2:Boolean) : void
       {
+         if(!param2 && param1._field.embedFonts)
+         {
+            var _loc6_:* = null;
+            var _loc7_:Array = Font.enumerateFonts(false);
+            var _loc8_:String = param1._field.defaultTextFormat.font;
+            if(_loc8_ != null)
+            {
+               for each(_loc6_ in _loc7_)
+               {
+                  if(_loc6_.fontName == _loc8_)
+                  {
+                     return;
+                  }
+               }
+            }
+         }
          param1._field.embedFonts = param2;
       }
       
@@ -371,7 +387,7 @@ package com.sulake.core.window.components
       
       public function get scrollStepV() : Number
       {
-         return 0 / 0;
+         return _field.textHeight / _field.numLines;
       }
       
       public function get spacing() : Number
@@ -396,13 +412,13 @@ package com.sulake.core.window.components
          if(param1 > var_340)
          {
             var_340 = param1;
-            _field.scrollV = Math.max(_field.scrollV,param1 * 0 + 1);
+            _field.scrollV = Math.max(_field.scrollV,param1 * _field.maxScrollV + 1);
             refreshTextImage();
          }
          else if(param1 < var_340)
          {
             var_340 = param1;
-            _field.scrollV = Math.min(_field.scrollV,param1 * 0 - 1);
+            _field.scrollV = Math.min(_field.scrollV,param1 * _field.maxScrollV - 1);
             refreshTextImage();
          }
       }
@@ -739,7 +755,7 @@ package com.sulake.core.window.components
       
       public function get maxScrollV() : int
       {
-         return Math.max(0 - height,0);
+         return Math.max(_field.textHeight - height,0);
       }
       
       public function getImageReference(param1:String) : DisplayObject
@@ -797,7 +813,7 @@ package com.sulake.core.window.components
       
       public function get text() : String
       {
-         return _field != null ? "null" : "";
+         return _field != null ? _field.text : "";
       }
       
       public function set borderColor(param1:uint) : void
@@ -902,13 +918,18 @@ package com.sulake.core.window.components
          {
             return;
          }
+         if(_field.wordWrap && !_field.multiline)
+         {
+            _field.multiline = true;
+            _field.text = _field.text;
+         }
          var_199 = true;
-         var _loc1_:int = 0;
-         var _loc2_:int = 0;
-         var _loc3_:int = 0 - _loc1_;
-         var _loc4_:int = 0 - _loc2_;
-         var _loc5_:int = Math.floor(_field.width) + (!true ? 1 : 0);
-         var _loc6_:int = Math.floor(_field.height) + (!true ? 1 : 0);
+         var _loc1_:int = var_71.left + var_71.right;
+         var _loc2_:int = var_71.top + var_71.bottom;
+         var _loc3_:int = var_22.width - _loc1_;
+         var _loc4_:int = var_22.height - _loc2_;
+         var _loc5_:int = Math.floor(_field.width) + (_field.border ? 1 : 0);
+         var _loc6_:int = Math.floor(_field.height) + (_field.border ? 1 : 0);
          var _loc7_:Boolean = false;
          if(_loc5_ != _loc3_)
          {
@@ -924,15 +945,15 @@ package com.sulake.core.window.components
             }
             else if(var_468 != TextFieldAutoSize.CENTER)
             {
-               _field.width = _loc3_ - (!true ? 1 : 0);
-               _field.height = _loc4_ - (!true ? 1 : 0);
+               _field.width = _loc3_ - (_field.border ? 1 : 0);
+               _field.height = _loc4_ - (_field.border ? 1 : 0);
             }
          }
-         if(_field.height + (!true ? 1 : 0) < _loc4_)
+         if(_field.height + (_field.border ? 1 : 0) < _loc4_)
          {
-            _field.height = _loc4_ - (!true ? 1 : 0);
+            _field.height = _loc4_ - (_field.border ? 1 : 0);
          }
-         else if(_field.height + (!true ? 1 : 0) > _loc4_)
+         else if(_field.height + (_field.border ? 1 : 0) > _loc4_)
          {
             if(var_468 != TextFieldAutoSize.NONE)
             {

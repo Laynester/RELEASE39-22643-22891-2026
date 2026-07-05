@@ -79,10 +79,10 @@ package com.sulake.core.window.components
       
       private function showScrollBar() : void
       {
-         if(false)
+         if(isConstructionReady())
          {
             _scrollBar.visible = true;
-            _itemList.width = 0 - 0;
+            _itemList.width = var_22.width - _scrollBar.width;
          }
       }
       
@@ -188,13 +188,13 @@ package com.sulake.core.window.components
          {
             if(_scrollBar.testStateFlag(WindowState.const_62))
             {
-               if(false)
+               if(isConstructionReady())
                {
                   hideScrollBar();
                }
             }
          }
-         else if(false)
+         else if(isConstructionReady())
          {
             showScrollBar();
          }
@@ -272,7 +272,7 @@ package com.sulake.core.window.components
       
       private function hideScrollBar() : void
       {
-         if(false)
+         if(isConstructionReady())
          {
             _scrollBar.visible = false;
             _itemList.width = var_22.width;

@@ -19,7 +19,7 @@ package com.sulake.core.runtime
          var _loc5_:* = null;
          var _loc3_:String = getQualifiedClassName(param1);
          var _loc4_:int = 0;
-         var _loc6_:int = 0;
+         var _loc6_:int = int(_list.length);
          var _loc7_:int = 0;
          while(_loc7_ < _loc6_)
          {
@@ -50,7 +50,7 @@ package com.sulake.core.runtime
       {
          var _loc3_:* = null;
          var _loc2_:String = getQualifiedClassName(param1);
-         var _loc4_:int = 0;
+         var _loc4_:int = int(_list.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc4_)
          {
@@ -73,7 +73,7 @@ package com.sulake.core.runtime
       public function getStructByImplementor(param1:IUnknown) : InterfaceStruct
       {
          var _loc2_:* = null;
-         var _loc3_:int = 0;
+         var _loc3_:int = int(_list.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
@@ -101,7 +101,7 @@ package com.sulake.core.runtime
       {
          var _loc2_:* = null;
          var _loc1_:* = 0;
-         var _loc3_:int = 0;
+         var _loc3_:int = int(_list.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
@@ -115,7 +115,7 @@ package com.sulake.core.runtime
       public function getIndexByImplementor(param1:IUnknown) : int
       {
          var _loc2_:* = null;
-         var _loc3_:int = 0;
+         var _loc3_:int = int(_list.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc3_)
          {
@@ -133,7 +133,7 @@ package com.sulake.core.runtime
       {
          var _loc4_:* = null;
          var _loc3_:int = 0;
-         var _loc5_:int = 0;
+         var _loc5_:int = int(_list.length);
          var _loc6_:int = 0;
          while(_loc6_ < _loc5_)
          {
@@ -152,7 +152,7 @@ package com.sulake.core.runtime
       {
          var _loc3_:* = null;
          var _loc2_:String = getQualifiedClassName(param1);
-         var _loc4_:int = 0;
+         var _loc4_:int = int(_list.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc4_)
          {
@@ -170,7 +170,7 @@ package com.sulake.core.runtime
       {
          var _loc4_:* = null;
          var _loc2_:String = getQualifiedClassName(param1);
-         var _loc3_:int = 0;
+         var _loc3_:int = int(_list.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc3_)
          {
@@ -187,7 +187,7 @@ package com.sulake.core.runtime
       public function dispose() : void
       {
          var _loc2_:* = null;
-         var _loc1_:int = 0;
+         var _loc1_:int = int(_list.length);
          var _loc3_:int = 0;
          while(_loc3_ < _loc1_)
          {

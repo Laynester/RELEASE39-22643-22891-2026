@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<application xmlns="http://ns.adobe.com/air/application/51.0">
+
+    <id>com.sulake.habbo</id>
+    <filename>Habbo</filename>
+    <name>Habbo</name>
+
+    <versionNumber>1.0.0</versionNumber>
+
+    <initialWindow>
+        <content>habbo.swf</content>
+        <title>Habbo</title>
+        <visible>true</visible>
+        <fullScreen>false</fullScreen>
+        <autoOrients>true</autoOrients>
+        <renderMode>cpu</renderMode>
+        <aspectRatio>landscape</aspectRatio>
+        <width>960</width>
+        <height>540</height>
+        <minSize>740 540</minSize>
+        <maxSize>960 540</maxSize>
+        <resizable>true</resizable>
+        <allowLowQuality>true</allowLowQuality>
+    </initialWindow>
+
+    <supportedProfiles>desktop extendedDesktop</supportedProfiles>
+    <installFolder>Habbo</installFolder>
+    <programMenuFolder>Habbo</programMenuFolder>
+
+</application>

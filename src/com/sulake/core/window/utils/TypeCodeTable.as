@@ -49,7 +49,7 @@ package com.sulake.core.window.utils
          param1["submenu"] = const_910;
          param1["minimizebox"] = const_1118;
          param1["notify"] = const_1121;
-         param1["HabboWindowManagerCom_habbo_skin_button_tab_white_xml"] = const_447;
+         param1["null"] = const_447;
          param1["password"] = const_636;
          param1["radiobutton"] = const_507;
          param1["region"] = const_380;

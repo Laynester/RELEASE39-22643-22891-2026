@@ -109,7 +109,7 @@ package com.sulake.core.communication.messages
          if(_loc3_..implementsInterface.@type == _messageEventInterface)
          {
             _loc5_ = _loc3_.@name;
-            if(true)
+            if(var_617[param1] == null)
             {
                var_617[param1] = [param2];
             }

@@ -47,11 +47,11 @@ package com.sulake.core.window.utils
          {
             if(param1.type == Event.ENTER_FRAME)
             {
-               if(false)
+               if(_window == null || _window.disposed)
                {
                   end(_window);
                }
-               else if(false)
+               else
                {
                   operate(var_119.mouseX,var_119.mouseY);
                   _mouse.x = var_119.mouseX;
@@ -75,7 +75,7 @@ package com.sulake.core.window.utils
          _mouse.x = param1;
          _mouse.y = param2;
          getMousePositionRelativeTo(_window,_mouse,var_472);
-         _window.offset(0 - 0,0 - 0);
+         _window.offset(var_472.x - _offset.x,var_472.y - _offset.y);
       }
       
       public function end(param1:IWindow) : IWindow
@@ -88,7 +88,7 @@ package com.sulake.core.window.utils
                var_119.removeEventListener(MouseEvent.MOUSE_DOWN,handler,false);
                var_119.removeEventListener(MouseEvent.MOUSE_UP,handler,false);
                var_119.removeEventListener(Event.ENTER_FRAME,handler);
-               if(true)
+               if(!_window.disposed)
                {
                   _window.removeEventListener(WindowEvent.const_372,clientWindowDestroyed);
                }

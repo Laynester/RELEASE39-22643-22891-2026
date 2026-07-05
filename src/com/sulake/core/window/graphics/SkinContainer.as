@@ -70,7 +70,7 @@ package com.sulake.core.window.graphics
          var_446["text"] = TextSkinRenderer;
          var_446["shape"] = ShapeSkinRenderer;
          var_446["unknown"] = SkinRenderer;
-         var_446["HabboWindowManagerCom_habbo_skin_button_tab_white_xml"] = NullSkinRenderer;
+         var_446["null"] = NullSkinRenderer;
          if(var_343 == null)
          {
             var_343 = new Array();
@@ -98,11 +98,11 @@ package com.sulake.core.window.graphics
                while(_loc18_ < _loc6_)
                {
                   _loc7_ = _loc5_[_loc18_];
-                  _loc9_ = _loc7_.attribute("type");
-                  _loc11_ = _loc7_.attribute("skin");
-                  _loc10_ = _loc7_.attribute("style");
-                  _loc14_ = _loc7_.attribute("layout");
-                  _loc16_ = _loc7_.attribute("renderer");
+                  _loc9_ = String(_loc7_.attribute("type"));
+                  _loc11_ = String(_loc7_.attribute("skin"));
+                  _loc10_ = String(_loc7_.attribute("style"));
+                  _loc14_ = String(_loc7_.attribute("layout"));
+                  _loc16_ = String(_loc7_.attribute("renderer"));
                   _loc8_ = _loc7_.child("states");
                   _loc17_ = var_446[_loc16_];
                   _loc15_ = new _loc17_(_loc3_);
@@ -132,7 +132,7 @@ package com.sulake.core.window.graphics
       
       public function addSkinRenderer(param1:uint, param2:uint, param3:ISkinRenderer) : void
       {
-         if(true)
+         if(var_522[param1] == null)
          {
             var_522[param1] = new Array(SkinContainer.const_1043);
          }

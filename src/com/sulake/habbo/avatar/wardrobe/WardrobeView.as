@@ -98,7 +98,7 @@ package com.sulake.habbo.avatar.wardrobe
             _loc1_.dispose();
          }
          var_542 = [];
-         while(true)
+         while(var_812.numListItems < 5)
          {
             _loc1_ = new Selector(_model.method_1);
             var_812.addListItem(_loc1_.window);
@@ -110,7 +110,7 @@ package com.sulake.habbo.avatar.wardrobe
       public function updateHotLooks() : void
       {
          var _loc3_:* = null;
-         while(false)
+         while(var_541.numListItems > 0)
          {
             var_541.removeListItemAt(0);
          }
@@ -131,7 +131,7 @@ package com.sulake.habbo.avatar.wardrobe
          var _loc2_:int = 0;
          for each(_loc3_ in _model.hotLooks)
          {
-            if(_loc2_ >= _loc1_ && true)
+            if(_loc2_ >= _loc1_ && var_541.numListItems < 8)
             {
                var_541.addListItem(_loc3_.view.window);
                _loc3_.view.window.procedure = hotLooksEventProc;
@@ -154,7 +154,7 @@ package com.sulake.habbo.avatar.wardrobe
             var_1432.visible = false;
             _window.findChildByName("myLooksContainer").visible = true;
             _window.findChildByName("myLooksChooser").visible = true;
-            while(false)
+            while(var_661.numListItems > 0)
             {
                var_661.removeListItemAt(0);
             }
@@ -189,11 +189,11 @@ package com.sulake.habbo.avatar.wardrobe
             _loc1_.dispose();
          }
          var_542 = [];
-         while(false)
+         while(var_661.numListItems > 0)
          {
             var_661.removeListItemAt(0);
          }
-         while(false)
+         while(var_541.numListItems > 0)
          {
             var_541.removeListItemAt(0);
          }

@@ -206,7 +206,7 @@ package com.sulake.habbo.session
          _connection = null;
          if(var_191)
          {
-            while(false)
+            while(var_191.length > 0)
             {
                _loc1_ = var_191.getKey(0) as String;
                _loc2_ = var_191.remove(_loc1_) as RoomSession;

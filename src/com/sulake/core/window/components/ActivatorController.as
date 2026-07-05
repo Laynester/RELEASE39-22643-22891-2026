@@ -59,7 +59,7 @@ package com.sulake.core.window.components
          {
             if(var_662 != null)
             {
-               if(true)
+               if(!var_662.disposed)
                {
                   var_662.deactivate();
                }

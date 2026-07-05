@@ -123,7 +123,7 @@ package com.sulake.core.window.graphics
          var _loc1_:* = null;
          var _loc3_:* = null;
          var _loc4_:int = 0;
-         var _loc2_:int = 0;
+         var _loc2_:int = var_477.length;
          _loc4_ = 0;
          while(_loc4_ < _loc2_)
          {

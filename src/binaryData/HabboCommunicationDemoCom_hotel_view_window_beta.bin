@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<layout name="hotel_view_window" width="20" height="20" version="0.0">
+  <window>
+    <container x="0" y="0" width="960" height="574" params="2176" style="0"
+      name="hotel_view_background">
+      <children>
+        <container x="0" y="0" width="360" height="574" params="2064" style="0"
+          name="color_layer_left" color="0xff52b8eb" background="true">
+          <children>
+            <bitmap x="149" y="73" width="80" height="64" params="16" style="0" name="cloud_0"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_left" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="36" y="329" width="80" height="64" params="16" style="0" name="cloud_1"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_left" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="316" y="240" width="80" height="64" params="16" style="0" name="cloud_2"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_left" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="125" y="490" width="80" height="64" params="16" style="0" name="cloud_3"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_left" type="String" />
+              </variables>
+            </bitmap>
+          </children>
+        </container>
+        <container x="360" y="0" width="600" height="574" params="2192" style="0"
+          name="color_layer_right" color="0xff66ccff" background="true">
+          <children>
+            <bitmap x="0" y="0" width="870" height="568" params="80" style="0" name="glow"
+              tags="glow%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="glow" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="82" y="90" width="80" height="64" params="16" style="0" name="cloud_0"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_right" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="414" y="63" width="80" height="64" params="16" style="0" name="cloud_1"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_right" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="400" y="343" width="80" height="64" params="16" style="0" name="cloud_2"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_right" type="String" />
+              </variables>
+            </bitmap>
+            <bitmap x="-38" y="240" width="80" height="64" params="16" style="0" name="cloud_3"
+              tags="cloud%2Cbitmap">
+              <variables>
+                <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+                <var key="bitmap_asset_name" value="cloud_right" type="String" />
+              </variables>
+            </bitmap>
+          </children>
+        </container>
+        <bitmap x="0" y="386" width="302" height="189" params="1040" style="0" name="crane_left"
+          tags="crane%2Cbitmap">
+          <variables>
+            <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+            <var key="bitmap_asset_name" value="crane_left" type="String" />
+          </variables>
+        </bitmap>
+        <bitmap x="303" y="176" width="605" height="398" params="1040" style="0" name="crane_right"
+          tags="crane%2Cbitmap">
+          <variables>
+            <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+            <var key="bitmap_asset_name" value="crane_right" type="String" />
+          </variables>
+        </bitmap>
+        <bitmap x="395" y="398" width="100" height="114" params="1040" style="0"
+          name="banner_placeholder" tags="banner">
+          <variables>
+            <var key="handle_bitmap_disposing" value="false" type="Boolean" />
+          </variables>
+        </bitmap>
+      </children>
+    </container>
+  </window>
+</layout>

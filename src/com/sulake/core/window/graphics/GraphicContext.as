@@ -167,7 +167,7 @@ package com.sulake.core.window.graphics
             }
             if(var_158 != null)
             {
-               while(false)
+               while(var_158.numChildren > 0)
                {
                   var_158.removeChildAt(0);
                }
@@ -392,7 +392,7 @@ package com.sulake.core.window.graphics
       
       public function get numChildContexts() : int
       {
-         return var_158 != null ? 0 : 0;
+         return var_158 != null ? var_158.numChildren : 0;
       }
       
       override public function get filters() : Array

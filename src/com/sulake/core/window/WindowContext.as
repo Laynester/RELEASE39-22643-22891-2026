@@ -23,14 +23,14 @@ package com.sulake.core.window
    import com.sulake.core.window.utils.MouseCursorControl;
    import com.sulake.core.window.utils.MouseEventQueue;
    import com.sulake.core.window.utils.WindowParser;
-   import flash.display.BitmapData;
-   import flash.display.DisplayObject;
-   import flash.display.DisplayObjectContainer;
-   import flash.display.Stage;
-   import flash.events.Event;
-   import flash.events.MouseEvent;
-   import flash.geom.Point;
-   import flash.geom.Rectangle;
+import flash.display.BitmapData;
+import flash.display.DisplayObject;
+import flash.display.DisplayObjectContainer;
+import flash.display.Stage;
+import flash.events.Event;
+import flash.events.MouseEvent;
+import flash.geom.Point;
+import flash.geom.Rectangle;
    
    public class WindowContext implements IWindowContext, IDisposable, ICoreUpdateReceiver
    {
@@ -182,7 +182,7 @@ package com.sulake.core.window
       
       private function stageResizedHandler(param1:Event) : void
       {
-         if(_desktopWindow != null && true)
+         if(_desktopWindow != null && !_disposed)
          {
             if(var_294 is Stage)
             {
@@ -242,13 +242,14 @@ package com.sulake.core.window
                var_529.y = _loc2_.stageY;
                _loc5_ = new Array();
                _desktopWindow.groupChildrenUnderPoint(var_529,_loc5_);
+
             }
             _loc3_ = _loc5_ != null ? int(_loc5_.length) : 0;
             if(_loc3_ == 1)
             {
                if(_loc2_.type == MouseEvent.MOUSE_MOVE)
                {
-                  if(var_68 != _desktopWindow && true)
+                  if(var_68 != _desktopWindow && !var_68.disposed)
                   {
                      var_68.getGlobalPosition(_loc6_);
                      var_68.update(var_68,new MouseEvent(MouseEvent.MOUSE_OUT,false,false,_loc2_.stageX - _loc6_.x,_loc2_.stageY - _loc6_.y,null,_loc2_.altKey,_loc2_.ctrlKey,_loc2_.shiftKey,_loc2_.buttonDown,_loc2_.delta));
@@ -259,13 +260,14 @@ package com.sulake.core.window
             while(--_loc3_ > -1)
             {
                _loc4_ = passMouseEvent(WindowController(_loc5_[_loc3_]),_loc2_);
+
                if(_loc4_ != null && _loc4_.visible)
                {
                   if(_loc2_.type == MouseEvent.MOUSE_MOVE)
                   {
                      if(_loc4_ != var_68)
                      {
-                        if(true)
+                        if(!var_68.disposed)
                         {
                            var_68.getGlobalPosition(_loc6_);
                            var_68.update(var_68,new MouseEvent(MouseEvent.MOUSE_OUT,false,false,_loc2_.stageX - _loc6_.x,_loc2_.stageY - _loc6_.y,null,_loc2_.altKey,_loc2_.ctrlKey,_loc2_.shiftKey,_loc2_.buttonDown,_loc2_.delta));
@@ -283,19 +285,19 @@ package com.sulake.core.window
                   }
                   else if(_loc2_.type == MouseEvent.MOUSE_UP)
                   {
-                     if(var_68 && true)
-                     {
-                        var_256["last_mouse_click_time"] = new Date().getTime().toString();
-                        var_256["last_mouse_click_target"] = "undefined: " + var_68.toString();
-                     }
+                  if(var_68 && !var_68.disposed)
+                  {
+                     var_256["last_mouse_click_time"] = new Date().getTime().toString();
+                     var_256["last_mouse_click_target"] = "undefined: " + var_68.toString();
+                  }
                   }
                   else if(_loc2_.type == MouseEvent.CLICK)
                   {
-                     if(var_68 && true)
-                     {
-                        var_256["last_mouse_click_time"] = new Date().getTime().toString();
-                        var_256["last_mouse_click_target"] = "undefined: " + var_68.toString();
-                     }
+                  if(var_68 && !var_68.disposed)
+                  {
+                     var_256["last_mouse_click_time"] = new Date().getTime().toString();
+                     var_256["last_mouse_click_target"] = "undefined: " + var_68.toString();
+                  }
                   }
                   if(_loc2_.altKey)
                   {
@@ -432,7 +434,7 @@ package com.sulake.core.window
          }
          if(param8 == null)
          {
-            if(param5 & 0)
+            if((param5 & WindowParam.const_32) != 0)
             {
                param8 = var_981;
             }

@@ -26,7 +26,7 @@ package com.sulake.core.window.utils
       
       private function onFocusEvent(param1:FocusEvent) : void
       {
-         if(true)
+         if(numChildren > 0)
          {
             resolveNextFocusTarget();
          }
@@ -59,7 +59,7 @@ package com.sulake.core.window.utils
                var_39.splice(_loc2_,1);
             }
          }
-         if(true)
+         if(numChildren > 0)
          {
             resolveNextFocusTarget();
          }
@@ -67,7 +67,7 @@ package com.sulake.core.window.utils
       
       private function onActivateEvent(param1:Event) : void
       {
-         if(true)
+         if(numChildren > 0)
          {
             resolveNextFocusTarget();
          }
@@ -85,7 +85,7 @@ package com.sulake.core.window.utils
             if(var_39.indexOf(param1) == -1)
             {
                var_39.push(param1);
-               if(true)
+               if(numChildren == 1 && var_192 != null && var_192.focus == null)
                {
                   param1.focus();
                }

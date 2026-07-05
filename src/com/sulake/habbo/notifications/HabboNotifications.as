@@ -350,7 +350,7 @@ package com.sulake.habbo.notifications
       
       public function update(param1:uint) : void
       {
-         if(var_501.isSpaceAvailable() && false)
+         if(var_501.isSpaceAvailable() && var_902.length > 0)
          {
             var_501.showItem(getNextItemFromQueue());
          }

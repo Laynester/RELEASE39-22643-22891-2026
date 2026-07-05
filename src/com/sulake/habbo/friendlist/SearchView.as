@@ -280,7 +280,7 @@ package com.sulake.habbo.friendlist
       
       private function searchAvatar() : void
       {
-         var _loc1_:String = "null";
+         var _loc1_:String = var_564.text;
          Logger.log("Search avatar: " + _loc1_);
          if(_loc1_ == "")
          {
@@ -335,7 +335,7 @@ package com.sulake.habbo.friendlist
          else
          {
             _loc5_ = 25;
-            _loc6_ = "null";
+            _loc6_ = var_564.text;
             if(_loc6_.length > _loc5_)
             {
                var_564.text = _loc6_.substring(0,_loc5_);

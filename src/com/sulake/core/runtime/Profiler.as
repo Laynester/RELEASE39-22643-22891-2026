@@ -75,7 +75,7 @@ package com.sulake.core.runtime
       
       public function addProfilerAgentForReceiver(param1:ICoreUpdateReceiver) : ProfilerAgent
       {
-         if(false)
+         if(_profilersByReceiver[param1] != null)
          {
             throw new Error("Profiler for receiver already exists!");
          }

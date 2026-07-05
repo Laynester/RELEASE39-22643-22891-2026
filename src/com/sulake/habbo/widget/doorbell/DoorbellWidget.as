@@ -57,7 +57,7 @@ package com.sulake.habbo.widget.doorbell
       
       public function denyAll() : void
       {
-         while(false)
+         while(_users.length > 0)
          {
             deny(_users[0]);
          }

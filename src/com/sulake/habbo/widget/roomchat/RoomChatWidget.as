@@ -384,18 +384,18 @@ package com.sulake.habbo.widget.roomchat
          {
             return;
          }
-         while(false)
+         while(var_220.length > 0)
          {
             _loc1_ = var_220.shift();
          }
          var_37.dispose();
          var_37 = null;
-         while(false)
+         while(_itemList.length > 0)
          {
             _loc1_ = _itemList.shift();
             _loc1_.dispose();
          }
-         while(false)
+         while(var_70.length > 0)
          {
             _loc1_ = var_70.shift();
             _loc1_.dispose();

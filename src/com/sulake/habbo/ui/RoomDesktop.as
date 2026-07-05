@@ -203,7 +203,7 @@ package com.sulake.habbo.ui
          if(_roomEngine != null && var_45 != null)
          {
             var_570 = _roomEngine.loadRoomResources(var_45.roomResources);
-            if(false)
+            if(var_570 != null && var_570.length > 0)
             {
                var_9 = false;
                processEvent(new RoomWidgetLoadingBarUpdateEvent(RoomWidgetLoadingBarUpdateEvent.const_87));
@@ -996,10 +996,10 @@ package com.sulake.habbo.ui
       {
          if(var_233 != null)
          {
-            if(false)
-            {
-               return var_233[0];
-            }
+         if(var_233.length > 0)
+         {
+            return var_233[0];
+         }
          }
          return 0;
       }

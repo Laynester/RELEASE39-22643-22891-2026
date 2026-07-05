@@ -284,7 +284,7 @@ package com.sulake.habbo.messenger
       public function isEmbeddedMinimailEnabled() : Boolean
       {
          var _loc1_:String = var_160.getKey("client.minimail.embed.enabled");
-         return _loc1_ == "AnimationAction";
+         return _loc1_ == "true";
       }
       
       public function refreshButtonDir(param1:IBitmapWrapperWindow, param2:String, param3:Boolean, param4:Function, param5:int) : void

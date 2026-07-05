@@ -269,8 +269,8 @@ package com.sulake.habbo.friendlist
       
       public function showLimitReachedAlert() : void
       {
-         registerParameter("friendlist.listfull.text","mylimit","undefined");
-         registerParameter("friendlist.listfull.text","clublimit","undefined");
+         registerParameter("friendlist.listfull.text","mylimit","" + friendRequests.limit);
+         registerParameter("friendlist.listfull.text","clublimit","" + friendRequests.clubLimit);
          new SimpleAlertView(this,"${friendlist.listfull.title}","${friendlist.listfull.text}").show();
       }
       
@@ -604,7 +604,7 @@ package com.sulake.habbo.friendlist
       public function isEmbeddedMinimailEnabled() : Boolean
       {
          var _loc1_:String = var_160.getKey("client.minimail.embed.enabled");
-         return _loc1_ == "AnimationAction";
+         return _loc1_ == "true";
       }
       
       public function get avatarId() : int

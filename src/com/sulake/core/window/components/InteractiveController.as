@@ -27,7 +27,7 @@ package com.sulake.core.window.components
       
       public function InteractiveController(param1:String, param2:String, param3:uint, param4:uint, param5:uint, param6:WindowContext, param7:Rectangle, param8:IWindow, param9:Function, param10:Array = null, param11:Array = null, param12:uint = 0)
       {
-         param5 |= 0;
+         param5 |= WindowParam.const_43;
          var_393 = new Array();
          var_393[0] = MouseCursorType.const_280;
          var_393[1] = MouseCursorType.const_37;
@@ -146,10 +146,10 @@ package com.sulake.core.window.components
       
       public function getMouseCursorByState(param1:uint) : uint
       {
-         var _loc2_:int = 0;
+         var _loc2_:uint = var_297.length;
          while(_loc2_-- > 0)
          {
-            if((param1 & 0) > 0)
+            if((param1 & var_297[_loc2_]) > 0)
             {
                return var_393[_loc2_];
             }

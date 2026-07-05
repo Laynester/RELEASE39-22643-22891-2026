@@ -268,7 +268,7 @@ package com.sulake.habbo.navigator.mainview
          }
          else if(param1.type == WindowMouseEvent.WINDOW_EVENT_MOUSE_OVER)
          {
-            if(false && var_1773)
+            if(_roomPopupCtrl.visible && var_1773)
             {
                return;
             }

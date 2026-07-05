@@ -277,17 +277,17 @@ package com.sulake.habbo.navigator
          switch(_loc3_)
          {
             case "popular":
-               _loc4_ = 0;
+               _loc4_ = Tabs.const_259;
                break;
             case "official":
-               _loc4_ = 0;
+               _loc4_ = Tabs.const_219;
                break;
             case "me":
-               _loc4_ = 0;
+               _loc4_ = Tabs.const_214;
                break;
             case "events":
             default:
-               _loc4_ = 0;
+               _loc4_ = Tabs.const_300;
          }
          tabs.setSelectedTab(_loc4_);
          queueInterface(new IIDHabboLocalizationManager(),onLocalizationReady);

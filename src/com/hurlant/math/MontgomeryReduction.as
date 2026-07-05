@@ -1,75 +1,103 @@
 package com.hurlant.math
 {
    use namespace bi_internal;
-   
-   class MontgomeryReduction implements IReduction
+
+   /**
+    * Montgomery reduction
+    */
+   internal class MontgomeryReduction implements IReduction
    {
-       
-      
-      private var var_1307:int;
-      
-      private var var_1632:int;
-      
-      private var var_1308:int;
-      
-      private var var_1631:int;
-      
       private var m:BigInteger;
-      
-      private var var_1633:int;
-      
-      function MontgomeryReduction(param1:BigInteger)
+      private var mp:int;
+      private var mpl:int;
+      private var mph:int;
+      private var um:int;
+      private var mt2:int;
+      public function MontgomeryReduction(m:BigInteger)
       {
-         super();
-         this.m = param1;
-         var_1307 = param1.invDigit();
-         var_1308 = var_1307 & 32767;
-         var_1632 = var_1307 >> 15;
-         var_1633 = 131071;
-         var_1631 = 2 * param1.t;
+         this.m = m;
+         mp = m.invDigit();
+         mpl = mp & 0x7fff;
+         mph = mp >> 15;
+         um = (1 << (BigInteger.DB - 15)) - 1;
+         mt2 = 2 * m.t;
       }
-      
-      public function convert(param1:BigInteger) : BigInteger
+
+      /**
+       * xR mod m
+       */
+      public function convert(x:BigInteger):BigInteger
       {
-         var _loc2_:BigInteger = new BigInteger();
-         param1.abs().dlShiftTo(m.t,_loc2_);
-         _loc2_.divRemTo(m,null,_loc2_);
-         if(param1.s < 0 && _loc2_.compareTo(BigInteger.const_128) > 0)
+         var r:BigInteger = new BigInteger;
+         x.abs().dlShiftTo(m.t, r);
+         r.divRemTo(m, null, r);
+         if (x.s < 0 && r.compareTo(BigInteger.ZERO) > 0)
          {
-            m.subTo(_loc2_,_loc2_);
+            m.subTo(r, r);
          }
-         return _loc2_;
+         return r;
       }
-      
-      public function revert(param1:BigInteger) : BigInteger
+
+      /**
+       * x/R mod m
+       */
+      public function revert(x:BigInteger):BigInteger
       {
-         var _loc2_:BigInteger = new BigInteger();
-         param1.copyTo(_loc2_);
-         reduce(_loc2_);
-         return _loc2_;
+         var r:BigInteger = new BigInteger;
+         x.copyTo(r);
+         reduce(r);
+         return r;
       }
-      
-      public function sqrTo(param1:BigInteger, param2:BigInteger) : void
+
+      /**
+       * x = x/R mod m (HAC 14.32)
+       */
+      public function reduce(x:BigInteger):void
       {
-         param1.squareTo(param2);
-         reduce(param2);
+         while (x.t <= mt2)
+         {
+            // pad x so am has enough room later
+            x.a[x.t++] = 0;
+         }
+         for (var i:int = 0; i < m.t; ++i)
+         {
+            // faster way of calculating u0 = x[i]*mp mod DV
+            var j:int = x.a[i] & 0x7fff;
+            var u0:int = (j * mpl + (((j * mph + (x.a[i] >> 15) * mpl) & um) << 15)) & BigInteger.DM;
+            // use am to combine the multiply-shift-add into one call
+            j = i + m.t;
+            x.a[j] += m.am(0, u0, x, i, 0, m.t);
+            // propagate carry
+            while (x.a[j] >= BigInteger.DV)
+            {
+               x.a[j] -= BigInteger.DV;
+               x.a[++j]++;
+            }
+         }
+         x.clamp();
+         x.drShiftTo(m.t, x);
+         if (x.compareTo(m) >= 0)
+         {
+            x.subTo(m, x);
+         }
       }
-      
-      public function reduce(param1:BigInteger) : void
+
+      /**
+       * r = "x^2/R mod m"; x != r
+       */
+      public function sqrTo(x:BigInteger, r:BigInteger):void
       {
-         /*
-          * Decompilation error
-          * Code may be obfuscated
-          * Deobfuscation is activated but decompilation still failed. If the file is NOT obfuscated, disable "Automatic deobfuscation" for better results.
-          * Error type: NullPointerException (null)
-          */
-         throw new flash.errors.IllegalOperationError("Not decompiled due to error");
+         x.squareTo(r);
+         reduce(r);
       }
-      
-      public function mulTo(param1:BigInteger, param2:BigInteger, param3:BigInteger) : void
+
+      /**
+       * r = "xy/R mod m"; x,y != r
+       */
+      public function mulTo(x:BigInteger, y:BigInteger, r:BigInteger):void
       {
-         param1.multiplyTo(param2,param3);
-         reduce(param3);
+         x.multiplyTo(y, r);
+         reduce(r);
       }
    }
 }

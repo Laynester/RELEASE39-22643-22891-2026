@@ -536,9 +536,9 @@ package com.sulake.habbo.navigator.mainview
          refreshFooter();
          var_209.height = Util.getLowestPoint(var_209);
          var_234.height = Util.getLowestPoint(var_234);
-         var _loc1_:int = 0;
+         var _loc1_:int = var_182.y;
          Util.moveChildrenToColumn(var_30,["custom_content","list_content"],var_209.y,8);
-         var_182.height = var_182.height + _loc1_ - 0 - 0 + var_1568;
+         var_182.height = var_182.height + _loc1_ - var_182.y - var_234.height + var_1568;
          Util.moveChildrenToColumn(var_30,["list_content","custom_footer"],var_182.y,8);
          var_1568 = var_234.height;
          onResizeTimer(null);

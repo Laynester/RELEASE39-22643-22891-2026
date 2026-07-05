@@ -82,7 +82,7 @@ package com.sulake.core.assets
       {
          if(!_disposed)
          {
-            if(false)
+            if(var_30 != null && var_30.loaderInfo != null)
             {
                if(var_30.loaderInfo.loader != null)
                {

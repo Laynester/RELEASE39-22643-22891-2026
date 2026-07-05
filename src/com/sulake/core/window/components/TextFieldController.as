@@ -34,8 +34,8 @@ package com.sulake.core.window.components
       
       public function TextFieldController(param1:String, param2:String, param3:uint, param4:uint, param5:uint, param6:WindowContext, param7:Rectangle, param8:IWindow, param9:Function, param10:Array = null, param11:Array = null, param12:uint = 0)
       {
-         param5 &= -1;
-         param5 |= 0;
+         param5 &= ~WindowParam.const_32;
+         param5 |= WindowParam.const_43;
          var_22 = param7;
          _field = TextField(getGraphicContext(true).getDisplayObject());
          super(param1,param2,param3,param4,param5,param6,param7,param8,param9,param10,param11,param12);
@@ -63,7 +63,7 @@ package com.sulake.core.window.components
       {
          if(_field)
          {
-            if(false)
+            if(_field.stage != null)
             {
                return _field.stage.focus == _field;
             }
@@ -84,7 +84,7 @@ package com.sulake.core.window.components
       
       override protected function refreshTextImage() : void
       {
-         if(false)
+         if(_field != null && _field.stage != null)
          {
             if(autoSize != TextFieldAutoSize.NONE)
             {
@@ -95,7 +95,7 @@ package com.sulake.core.window.components
                _field.width = width;
             }
          }
-         if(false)
+         if(_field != null && _field.stage != null)
          {
             if(autoSize != TextFieldAutoSize.NONE)
             {
@@ -233,7 +233,7 @@ package com.sulake.core.window.components
          var _loc3_:* = null;
          if(var_676 && autoSize != TextFieldAutoSize.NONE)
          {
-            if(false)
+            if(_field != null && _field.stage != null)
             {
                _loc1_ = _field.localToGlobal(new Point(_field.x,_field.y));
                _loc2_ = new Point();
@@ -272,7 +272,7 @@ package com.sulake.core.window.components
       
       override public function get caption() : String
       {
-         return !!_field ? "null" : "";
+         return !!_field ? _field.text : "";
       }
       
       override public function disable() : Boolean
@@ -300,7 +300,7 @@ package com.sulake.core.window.components
       {
          if(_field)
          {
-            if(false)
+            if(_field.stage != null)
             {
                if(_field.stage.focus == _field)
                {
@@ -318,7 +318,7 @@ package com.sulake.core.window.components
          {
             if(_field)
             {
-               if(false)
+               if(_field.stage != null)
                {
                   if(_field.stage.focus != _field)
                   {

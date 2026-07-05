@@ -70,7 +70,7 @@ package com.sulake.core.window.utils
          switch(_loc2_)
          {
             case "DropShadowFilter":
-               _loc3_ = new DropShadowFilter(Number(parseAttribute(param1,"distance",null,"0")),Number(parseAttribute(param1,"angle",null,"45")),uint(parseAttribute(param1,"color",null,"0")),Number(parseAttribute(param1,"alpha",null,"1")),Number(parseAttribute(param1,"blurX",null,"0")),Number(parseAttribute(param1,"blurY",null,"0")),Number(parseAttribute(param1,"strength",null,"1")),int(parseAttribute(param1,"quality",null,"1")),Boolean(parseAttribute(param1,"inner",null,"IssueListView") == "AnimationAction"),Boolean(parseAttribute(param1,"knockout",null,"IssueListView") == "AnimationAction"),Boolean(parseAttribute(param1,"hideObject",null,"IssueListView") == "AnimationAction"));
+               _loc3_ = new DropShadowFilter(Number(parseAttribute(param1,"distance",null,"0")),Number(parseAttribute(param1,"angle",null,"45")),uint(parseAttribute(param1,"color",null,"0")),Number(parseAttribute(param1,"alpha",null,"1")),Number(parseAttribute(param1,"blurX",null,"0")),Number(parseAttribute(param1,"blurY",null,"0")),Number(parseAttribute(param1,"strength",null,"1")),int(parseAttribute(param1,"quality",null,"1")),Boolean(parseAttribute(param1,"inner",null,"false") == "true"),Boolean(parseAttribute(param1,"knockout",null,"false") == "true"),Boolean(parseAttribute(param1,"hideObject",null,"false") == "true"));
          }
          return _loc3_;
       }
@@ -237,7 +237,7 @@ package com.sulake.core.window.utils
          var tag:String = "";
          var index:uint = 0;
          var id:int = 0;
-         type = 0;
+         type = var_973[xml.localName()];
          name = unescape(parseAttribute(xml,"name",variables));
          style = uint(parseAttribute(xml,"style",variables,style.toString()));
          params = uint(parseAttribute(xml,"params",variables,params.toString()));
@@ -247,10 +247,10 @@ package com.sulake.core.window.utils
          rect.y = Number(parseAttribute(xml,"y",variables,"0"));
          rect.width = Number(parseAttribute(xml,"width",variables,"0"));
          rect.height = Number(parseAttribute(xml,"height",variables,"0"));
-         background = parseAttribute(xml,"background",variables,background.toString()) == "AnimationAction";
+         background = parseAttribute(xml,"background",variables,background.toString()) == "true";
          treshold = uint(parseAttribute(xml,"treshold",variables,treshold.toString()));
-         visible = parseAttribute(xml,"visible",variables,visible.toString()) == "AnimationAction";
-         clipping = parseAttribute(xml,"clipping",variables,clipping.toString()) == "AnimationAction";
+         visible = parseAttribute(xml,"visible",variables,visible.toString()) == "true";
+         clipping = parseAttribute(xml,"clipping",variables,clipping.toString()) == "true";
          caption = unescape(parseAttribute(xml,"caption",variables,caption));
          color = parseAttribute(xml,"color",variables,color);
          blend = Number(parseAttribute(xml,"blend",variables,blend.toString()));
@@ -264,11 +264,11 @@ package com.sulake.core.window.utils
             {
                node = list[i];
                param = parseAttribute(node,"name",variables) as String;
-               if(true)
+               if(var_820[param] == null)
                {
                   throw new Error("Unknown window parameter \"" + String(node.attribute("name")) + "\"!");
                }
-               params |= 0;
+               params |= var_820[param];
                i++;
             }
          }
@@ -334,11 +334,11 @@ package com.sulake.core.window.utils
                {
                   if(window.x != rect.x || window.y != rect.y || window.width != rect.width || window.height != rect.height)
                   {
-                     if((params & 0) == WindowParam.const_162)
+                     if((params & WindowParam.const_162) == WindowParam.const_162)
                      {
                         window.x = rect.x;
                      }
-                     if((params & 0) == WindowParam.const_157)
+                     if((params & WindowParam.const_157) == WindowParam.const_157)
                      {
                         window.y = rect.y;
                      }

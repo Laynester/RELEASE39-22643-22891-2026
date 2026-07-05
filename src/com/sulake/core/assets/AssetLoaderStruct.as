@@ -30,11 +30,8 @@ package com.sulake.core.assets
          {
             if(var_601 != null)
             {
-               if(true)
-               {
-                  var_601.dispose();
-                  var_601 = null;
-               }
+               var_601.dispose();
+               var_601 = null;
             }
             super.dispose();
          }

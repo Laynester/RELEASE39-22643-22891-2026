@@ -24,7 +24,7 @@ package com.sulake.habbo.help.cfh.data
       private function addRoomNameForMissing() : void
       {
          var _loc1_:* = null;
-         while(false)
+         while(var_1094.length > 0)
          {
             _loc1_ = var_425.getValue(var_1094.shift());
             if(_loc1_ != null)

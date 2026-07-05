@@ -237,11 +237,11 @@ package com.sulake.core.utils
          {
             case Event.INIT:
                debug("Load event INIT for file \"" + var_1.contentLoaderInfo.url + "\"");
-               var_395 |= 0;
+               var_395 |= LibraryLoader.const_1284;
                break;
             case Event.COMPLETE:
                debug("Load event COMPLETE for file \"" + var_1.contentLoaderInfo.url + "\"");
-               var_395 |= 0;
+               var_395 |= LibraryLoader.const_1282;
                break;
             case Event.ENTER_FRAME:
                break;
@@ -275,7 +275,7 @@ package com.sulake.core.utils
          {
             if(analyzeLibrary())
             {
-               var_395 |= 0;
+               var_395 |= LibraryLoader.const_1281;
             }
          }
          if(var_395 == LibraryLoader.const_1046)
@@ -312,7 +312,7 @@ package com.sulake.core.utils
       
       protected function removeEventListeners() : void
       {
-         if(false)
+         if(var_1.content is MovieClip)
          {
             var_1.content.removeEventListener(Event.ENTER_FRAME,loadEventHandler);
          }

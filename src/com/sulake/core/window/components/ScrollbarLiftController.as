@@ -22,9 +22,9 @@ package com.sulake.core.window.components
       {
          _offsetX = 0;
          var_681 = 0;
-         param5 |= 0;
-         param5 |= 0;
-         param5 |= 0;
+         param5 |= WindowParam.const_81;
+         param5 |= WindowParam.const_175;
+         param5 |= WindowParam.const_302;
          super(param1,param2,param3,param4,param5,param6,param7,param8,param9,param10,param11,param12);
          var _loc13_:* = param8;
          while(_loc13_ != null)
@@ -39,7 +39,7 @@ package com.sulake.core.window.components
                _loc13_ = _loc13_.parent;
             }
          }
-         if(false)
+         if(_scrollBar.horizontal)
          {
             setMinWidth(width);
          }
@@ -53,8 +53,8 @@ package com.sulake.core.window.components
       {
          if(param2.type == WindowNotifyEvent.const_354)
          {
-            _offsetX = x != 0 ? Number(x / Number(0 - width)) : Number(0);
-            var_681 = y != 0 ? Number(y / Number(0 - height)) : Number(0);
+            _offsetX = x != 0 ? Number(x / Number(var_23.width - width)) : Number(0);
+            var_681 = y != 0 ? Number(y / Number(var_23.height - height)) : Number(0);
             if(var_23 != _scrollBar)
             {
                _scrollBar.update(this,new WindowNotifyEvent(WindowNotifyEvent.const_225,this,null));

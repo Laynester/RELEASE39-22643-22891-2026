@@ -54,9 +54,9 @@ package com.sulake.core.window.graphics
          var _loc11_:* = null;
          var _loc12_:* = null;
          var _loc13_:* = null;
-         _loc11_ = param1.attribute("id");
+         _loc11_ = String(param1.attribute("id"));
          _loc3_ = uint(_loc11_ == null ? 0 : uint(uint(_loc11_)));
-         _loc11_ = param1.attribute("name");
+         _loc11_ = String(param1.attribute("name"));
          _loc4_ = _loc11_ == null ? "" : _loc11_;
          _loc13_ = param1.child("color");
          if(_loc13_.length() > 0)
@@ -90,7 +90,7 @@ package com.sulake.core.window.graphics
          if(_loc13_.length() > 0)
          {
             _loc12_ = _loc13_[0];
-            _loc11_ = _loc12_.attribute("horizontal");
+            _loc11_ = String(_loc12_.attribute("horizontal"));
             if(_loc11_ != null)
             {
                if(_loc11_.charAt(0) == "$")
@@ -101,21 +101,21 @@ package com.sulake.core.window.graphics
             switch(_loc11_)
             {
                case "fixed":
-                  _loc8_ = 0;
+                  _loc8_ = SkinLayoutEntity.const_403;
                   break;
                case "move":
-                  _loc8_ = 0;
+                  _loc8_ = SkinLayoutEntity.const_235;
                   break;
                case "strech":
-                  _loc8_ = 0;
+                  _loc8_ = SkinLayoutEntity.const_422;
                   break;
                case "tiled":
-                  _loc8_ = 0;
+                  _loc8_ = SkinLayoutEntity.const_224;
                   break;
                case "center":
-                  _loc8_ = 0;
+                  _loc8_ = SkinLayoutEntity.const_920;
             }
-            _loc11_ = _loc12_.attribute("vertical");
+            _loc11_ = String(_loc12_.attribute("vertical"));
             if(_loc11_ != null)
             {
                if(_loc11_.charAt(0) == "$")
@@ -126,19 +126,19 @@ package com.sulake.core.window.graphics
             switch(_loc11_)
             {
                case "fixed":
-                  _loc9_ = 0;
+                  _loc9_ = SkinLayoutEntity.const_403;
                   break;
                case "move":
-                  _loc9_ = 0;
+                  _loc9_ = SkinLayoutEntity.const_235;
                   break;
                case "strech":
-                  _loc9_ = 0;
+                  _loc9_ = SkinLayoutEntity.const_422;
                   break;
                case "tiled":
-                  _loc9_ = 0;
+                  _loc9_ = SkinLayoutEntity.const_224;
                   break;
                case "center":
-                  _loc9_ = 0;
+                  _loc9_ = SkinLayoutEntity.const_920;
             }
          }
          _loc13_ = param1.child("region");
@@ -148,13 +148,13 @@ package com.sulake.core.window.graphics
             _loc13_ = _loc12_.child("Rectangle");
             _loc12_ = _loc13_[0];
             _loc5_ = new Rectangle();
-            _loc11_ = _loc12_.attribute("x");
+            _loc11_ = String(_loc12_.attribute("x"));
             _loc5_.x = Number(_loc11_.charAt(0) == "$" ? param2[_loc11_.slice(1,_loc11_.length)] : _loc11_);
-            _loc11_ = _loc12_.attribute("y");
+            _loc11_ = String(_loc12_.attribute("y"));
             _loc5_.y = Number(_loc11_.charAt(0) == "$" ? param2[_loc11_.slice(1,_loc11_.length)] : _loc11_);
-            _loc11_ = _loc12_.attribute("width");
+            _loc11_ = String(_loc12_.attribute("width"));
             _loc5_.width = Number(_loc11_.charAt(0) == "$" ? param2[_loc11_.slice(1,_loc11_.length)] : _loc11_);
-            _loc11_ = _loc12_.attribute("height");
+            _loc11_ = String(_loc12_.attribute("height"));
             _loc5_.height = Number(_loc11_.charAt(0) == "$" ? param2[_loc11_.slice(1,_loc11_.length)] : _loc11_);
          }
          return new SkinLayoutEntity(_loc3_,_loc4_,_loc5_,_loc6_,_loc7_,_loc8_,_loc9_);
@@ -190,7 +190,7 @@ package com.sulake.core.window.graphics
          while(_loc8_ < _loc7_)
          {
             _loc9_ = _loc6_[_loc8_];
-            _loc10_ = _loc9_.attribute("name");
+            _loc10_ = String(_loc9_.attribute("name"));
             if(_loc10_ != null)
             {
                if(_loc10_.charAt(0) == "$")
@@ -198,7 +198,7 @@ package com.sulake.core.window.graphics
                   _loc10_ = param4[_loc10_.slice(1,_loc10_.length)];
                }
             }
-            _loc11_ = _loc9_.attribute("asset");
+            _loc11_ = String(_loc9_.attribute("asset"));
             if(_loc11_ != null)
             {
                if(_loc11_.charAt(0) == "$")
@@ -332,11 +332,11 @@ package com.sulake.core.window.graphics
          while(_loc16_ < _loc15_)
          {
             _loc5_ = param3[_loc16_];
-            _loc10_ = _loc5_.attribute("name");
+            _loc10_ = String(_loc5_.attribute("name"));
             _loc11_ = _loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_;
-            _loc10_ = _loc5_.attribute("type");
+            _loc10_ = String(_loc5_.attribute("type"));
             _loc12_ = _loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_;
-            _loc10_ = _loc5_.attribute("id");
+            _loc10_ = String(_loc5_.attribute("id"));
             _loc13_ = uint(uint(_loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_));
             _loc6_ = _loc5_.child("region");
             if(_loc6_.length() > 0)
@@ -345,13 +345,13 @@ package com.sulake.core.window.graphics
                _loc6_ = _loc7_.child("Rectangle");
                _loc7_ = _loc6_[0];
                _loc14_ = new Rectangle();
-               _loc10_ = _loc7_.attribute("x");
+               _loc10_ = String(_loc7_.attribute("x"));
                _loc14_.x = Number(_loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_);
-               _loc10_ = _loc7_.attribute("y");
+               _loc10_ = String(_loc7_.attribute("y"));
                _loc14_.y = Number(_loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_);
-               _loc10_ = _loc7_.attribute("width");
+               _loc10_ = String(_loc7_.attribute("width"));
                _loc14_.width = Number(_loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_);
-               _loc10_ = _loc7_.attribute("height");
+               _loc10_ = String(_loc7_.attribute("height"));
                _loc14_.height = Number(_loc10_.charAt(0) == "$" ? param4[_loc10_.slice(1,_loc10_.length)] : _loc10_);
             }
             _loc8_ = _loc5_.child("variables");
@@ -421,28 +421,28 @@ package com.sulake.core.window.graphics
          switch(_loc5_)
          {
             case BitmapSkinParser.const_83:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_83;
                break;
             case BitmapSkinParser.const_75:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_75;
                break;
             case BitmapSkinParser.const_69:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_69;
                break;
             case BitmapSkinParser.const_62:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_62;
                break;
             case BitmapSkinParser.const_73:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_73;
                break;
             case BitmapSkinParser.const_84:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_84;
                break;
             case BitmapSkinParser.const_44:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_44;
                break;
             case BitmapSkinParser.const_59:
-               _loc10_ = 0;
+               _loc10_ = WindowState.const_59;
                break;
             default:
                throw new Error("Unknown window state: \"" + _loc5_ + "\"!");
@@ -487,7 +487,7 @@ package com.sulake.core.window.graphics
          var _loc13_:* = null;
          var _loc14_:* = null;
          var _loc5_:String = param2.attribute("name");
-         var _loc6_:* = param2.attribute("transparent") == "AnimationAction";
+         var _loc6_:* = param2.attribute("transparent") == "true";
          var _loc7_:IChildEntityArray = new ChildEntityArray();
          var _loc8_:SkinLayout = new SkinLayout(_loc5_,_loc6_,_loc7_);
          var _loc9_:XMLList = param2.child("entities");

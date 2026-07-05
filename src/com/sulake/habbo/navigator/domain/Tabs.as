@@ -111,7 +111,11 @@ package com.sulake.habbo.navigator.domain
       public function setSelectedTab(param1:int) : void
       {
          this.clearSelected();
-         getTab(param1).selected = true;
+         var _loc2_:Tab = getTab(param1);
+         if(_loc2_ != null)
+         {
+            _loc2_.selected = true;
+         }
       }
    }
 }

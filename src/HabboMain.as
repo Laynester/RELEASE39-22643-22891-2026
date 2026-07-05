@@ -143,7 +143,7 @@ package
             return;
          }
          Logger.log("* HabboMain Login Step: " + param1);
-         if(false)
+         if(ExternalInterface.available)
          {
             ExternalInterface.call("FlashExternalInterface.logLoginStep",param1);
          }

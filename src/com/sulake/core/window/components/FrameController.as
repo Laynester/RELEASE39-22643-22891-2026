@@ -50,8 +50,8 @@ package com.sulake.core.window.components
          var _loc3_:Rectangle = content.rectangle;
          _loc1_.push(new PropertyStruct("margin_left",_loc3_.left,"int",_loc2_));
          _loc1_.push(new PropertyStruct("margin_top",_loc3_.top,"int",_loc2_));
-         _loc1_.push(new PropertyStruct("margin_right",0 - _loc3_.right,"int",_loc2_));
-         _loc1_.push(new PropertyStruct("margin_bottom",0 - _loc3_.bottom,"int",_loc2_));
+         _loc1_.push(new PropertyStruct("margin_right",var_22.width - _loc3_.right,"int",_loc2_));
+         _loc1_.push(new PropertyStruct("margin_bottom",var_22.height - _loc3_.bottom,"int",_loc2_));
          return _loc1_;
       }
       
@@ -169,12 +169,12 @@ package com.sulake.core.window.components
       {
          var _loc2_:IWindow = content;
          var _loc3_:uint = _loc2_.param;
-         var _loc4_:uint = _loc2_.param & (0 | 0);
+         var _loc4_:uint = _loc2_.param & (WindowParam.const_132 | WindowParam.const_144);
          if(_loc4_)
          {
-            _loc2_.setParamFlag(0 | 0,false);
+            _loc2_.setParamFlag(WindowParam.const_132 | WindowParam.const_144,false);
          }
-         var _loc5_:uint = _loc2_.param & 0;
+         var _loc5_:uint = _loc2_.param & WindowParam.const_215;
          if(_loc5_)
          {
             _loc2_.setParamFlag(WindowParam.const_215,false);
@@ -201,10 +201,10 @@ package com.sulake.core.window.components
                   margins.top = _loc2_.value as int;
                   break;
                case "margin_right":
-                  margins.right = 0 - (_loc2_.value as int);
+                  margins.right = var_22.width - (_loc2_.value as int);
                   break;
                case "margin_bottom":
-                  margins.bottom = 0 - (_loc2_.value as int);
+                  margins.bottom = var_22.height - (_loc2_.value as int);
                   break;
             }
          }

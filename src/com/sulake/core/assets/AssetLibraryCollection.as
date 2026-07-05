@@ -46,7 +46,7 @@ package com.sulake.core.assets
       private function getNumAssets() : uint
       {
          var _loc1_:* = 0;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc3_:int = 0;
          while(_loc3_ < _loc2_)
          {
@@ -59,7 +59,7 @@ package com.sulake.core.assets
       public function getAssetLibraryByName(param1:String) : IAssetLibrary
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc2_)
          {
@@ -75,7 +75,7 @@ package com.sulake.core.assets
       
       public function getAssetTypeDeclarationByFileName(param1:String, param2:Boolean = true) : AssetTypeDeclaration
       {
-         var _loc3_:int = 0;
+         var _loc3_:int = int(var_40.length);
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc6_:int = 0;
@@ -83,7 +83,6 @@ package com.sulake.core.assets
          {
             return var_336.getAssetTypeDeclarationByFileName(param1,true);
          }
-         _loc3_ = 0;
          _loc6_ = 0;
          while(_loc6_ < _loc3_)
          {
@@ -100,11 +99,11 @@ package com.sulake.core.assets
       
       public function unload() : void
       {
-         while(false)
+         while(var_467.length > 0)
          {
             (var_467.pop() as IAssetLibrary).dispose();
          }
-         while(false)
+         while(var_40.length > 0)
          {
             (var_40.pop() as IAssetLibrary).dispose();
          }
@@ -114,7 +113,7 @@ package com.sulake.core.assets
       {
          var _loc3_:* = null;
          var _loc4_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc2_)
          {
@@ -157,7 +156,7 @@ package com.sulake.core.assets
          if(!disposed)
          {
             super.dispose();
-            _loc1_ = 0;
+            _loc1_ = int(var_40.length);
             _loc3_ = 0;
             while(_loc3_ < _loc1_)
             {
@@ -177,7 +176,7 @@ package com.sulake.core.assets
       {
          var _loc2_:* = 0;
          var _loc3_:* = 0;
-         var _loc4_:int = 0;
+         var _loc4_:int = int(var_40.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc4_)
          {
@@ -219,7 +218,7 @@ package com.sulake.core.assets
       
       public function getAssetTypeDeclarationByClass(param1:Class, param2:Boolean = true) : AssetTypeDeclaration
       {
-         var _loc3_:int = 0;
+         var _loc3_:int = int(var_40.length);
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc6_:int = 0;
@@ -227,7 +226,6 @@ package com.sulake.core.assets
          {
             return var_336.getAssetTypeDeclarationByClass(param1,true);
          }
-         _loc3_ = 0;
          _loc6_ = 0;
          while(_loc6_ < _loc3_)
          {
@@ -245,7 +243,7 @@ package com.sulake.core.assets
       public function getAssetIndex(param1:IAsset) : int
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          var _loc5_:int = 0;
          var _loc6_:int = 0;
@@ -299,7 +297,7 @@ package com.sulake.core.assets
                _loc4_++;
             }
             var_40.push(_loc3_);
-            if(false)
+            if(_loc3_ != null)
             {
                dispatchEvent(new Event(AssetLibrary.const_381));
             }
@@ -310,7 +308,7 @@ package com.sulake.core.assets
       {
          var _loc3_:* = null;
          var _loc4_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc5_:int = 0;
          while(_loc5_ < _loc2_)
          {
@@ -333,7 +331,7 @@ package com.sulake.core.assets
       public function removeAsset(param1:IAsset) : IAsset
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc2_)
          {
@@ -349,7 +347,7 @@ package com.sulake.core.assets
       
       public function getAssetTypeDeclarationByMimeType(param1:String, param2:Boolean = true) : AssetTypeDeclaration
       {
-         var _loc3_:int = 0;
+         var _loc3_:int = int(var_40.length);
          var _loc4_:* = null;
          var _loc5_:* = null;
          var _loc6_:int = 0;
@@ -357,7 +355,6 @@ package com.sulake.core.assets
          {
             return var_336.getAssetTypeDeclarationByMimeType(param1,true);
          }
-         _loc3_ = 0;
          _loc6_ = 0;
          while(_loc6_ < _loc3_)
          {
@@ -375,7 +372,7 @@ package com.sulake.core.assets
       public function hasAssetLibrary(param1:String) : Boolean
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc2_)
          {
@@ -405,7 +402,7 @@ package com.sulake.core.assets
       private function getAssetNameArray() : Array
       {
          var _loc1_:Array = new Array();
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc3_:int = 0;
          while(_loc3_ < _loc2_)
          {
@@ -423,7 +420,7 @@ package com.sulake.core.assets
       public function getAssetLibraryByUrl(param1:String) : IAssetLibrary
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc2_)
          {
@@ -440,7 +437,7 @@ package com.sulake.core.assets
       public function hasAsset(param1:String) : Boolean
       {
          var _loc3_:* = null;
-         var _loc2_:int = 0;
+         var _loc2_:int = int(var_40.length);
          var _loc4_:int = 0;
          while(_loc4_ < _loc2_)
          {

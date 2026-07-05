@@ -46,7 +46,11 @@ package com.sulake.habbo.window.utils
          var_1011 = param1;
          if(_window)
          {
-            ITextWindow(_window.findChildByTag("DESCRIPTION")).text = var_1011;
+            var _loc2_:ITextWindow = ITextWindow(_window.findChildByTag("DESCRIPTION"));
+            if(_loc2_ != null)
+            {
+               _loc2_.text = var_1011;
+            }
          }
       }
       

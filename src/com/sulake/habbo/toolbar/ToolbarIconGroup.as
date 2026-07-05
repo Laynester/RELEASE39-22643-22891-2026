@@ -110,7 +110,7 @@ package com.sulake.habbo.toolbar
       public function dispose() : void
       {
          var _loc1_:* = null;
-         while(false)
+         while(var_272.length > 0)
          {
             var_575.shift();
             _loc1_ = var_272.shift();
@@ -230,7 +230,7 @@ package com.sulake.habbo.toolbar
          while(_loc7_ < _loc4_.length())
          {
             _loc8_ = _loc4_[_loc7_];
-            _loc2_ = "null";
+            _loc2_ = HabboToolbarIconEnum[_loc8_.@id];
             if(_loc2_ != null)
             {
                if(!containsIcon(_loc2_))
@@ -248,9 +248,9 @@ package com.sulake.habbo.toolbar
                      _loc9_ = 0;
                      while(_loc9_ < _loc5_.length())
                      {
-                        _loc3_ = "null";
+                        _loc3_ = HabboToolbarIconEnum[_loc5_[_loc9_].@id];
                         var_1021.push(_loc3_);
-                        _loc6_.dockMenu(_loc3_,getMenuYieldList(_loc3_),_loc5_[_loc9_].@locktoicon == "AnimationAction");
+                        _loc6_.dockMenu(_loc3_,getMenuYieldList(_loc3_),_loc5_[_loc9_].@locktoicon == "true");
                         _loc9_++;
                      }
                   }

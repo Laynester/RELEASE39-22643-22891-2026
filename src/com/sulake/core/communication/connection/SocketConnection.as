@@ -129,7 +129,7 @@ package com.sulake.core.communication.connection
             _loc3_ = _loc5_;
          }
          Logger.log("<< [SOCKET]: " + [_loc4_,param1.getMessageArray(),"->",_loc3_]);
-         if(false)
+         if(var_193.connected)
          {
             var_193.writeBytes(_loc3_);
             var_193.flush();
@@ -172,7 +172,7 @@ package com.sulake.core.communication.connection
          var _loc15_:* = null;
          var _loc16_:* = null;
          var _loc17_:* = null;
-         while(false)
+         while(var_193.bytesAvailable > 0)
          {
             var_255.writeByte(var_193.readUnsignedByte());
          }

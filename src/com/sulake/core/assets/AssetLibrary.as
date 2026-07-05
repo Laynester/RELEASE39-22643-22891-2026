@@ -633,7 +633,7 @@ package com.sulake.core.assets
                      e = new AssetLoaderEvent(AssetLoaderEvent.const_45,e.status);
                      break;
                   }
-                  if(true)
+                  if(var_123[struct.assetName] == null)
                   {
                      ++var_183;
                      var_308.push(struct.assetName);
@@ -777,7 +777,7 @@ package com.sulake.core.assets
       
       public function hasAsset(param1:String) : Boolean
       {
-         return var_307 != null ? false : false;
+         return var_123[param1] != null;
       }
    }
 }

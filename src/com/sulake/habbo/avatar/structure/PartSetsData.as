@@ -43,8 +43,8 @@ package com.sulake.habbo.avatar.structure
       
       public function addPartDefinition(param1:XML) : PartDefinition
       {
-         var _loc2_:String = String(param1["set-type"]);
-         if(true)
+         var _loc2_:String = String(param1.@["set-type"]);
+         if(var_492[_loc2_] == null)
          {
             var_492[_loc2_] = new PartDefinition(param1);
          }
@@ -66,7 +66,7 @@ package com.sulake.habbo.avatar.structure
          }
          for each(_loc2_ in param1.partSet[0].part)
          {
-            var_492[String(_loc2_["set-type"])] = new PartDefinition(_loc2_);
+            var_492[String(_loc2_.@["set-type"])] = new PartDefinition(_loc2_);
          }
          for each(_loc3_ in param1.activePartSet)
          {
@@ -90,7 +90,7 @@ package com.sulake.habbo.avatar.structure
          }
          for each(_loc2_ in param1.partSet[0].part)
          {
-            var_492[String(_loc2_["set-type"])] = new PartDefinition(_loc2_);
+            var_492[String(_loc2_.@["set-type"])] = new PartDefinition(_loc2_);
          }
          for each(_loc3_ in param1.activePartSet)
          {

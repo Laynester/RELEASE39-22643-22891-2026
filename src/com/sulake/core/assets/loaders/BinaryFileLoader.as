@@ -45,7 +45,7 @@ package com.sulake.core.assets.loaders
       public function load(param1:URLRequest) : void
       {
          var_816 = param1.url;
-         var_1.dataFormat = _type == "application/octet-stream" ? "null" : URLLoaderDataFormat.TEXT;
+         var_1.dataFormat = _type == "application/octet-stream" ? URLLoaderDataFormat.BINARY : URLLoaderDataFormat.TEXT;
          var_1.load(param1);
       }
       

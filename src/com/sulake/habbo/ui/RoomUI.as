@@ -256,7 +256,7 @@ package com.sulake.habbo.ui
             return;
          }
          var_430 = param2 as IAdManager;
-         if(var_430 != null && false)
+         if(var_430 != null && var_430.events != null)
          {
             var_430.events.addEventListener(AdEvent.const_379,adEventHandler);
             var_430.events.addEventListener(AdEvent.INTERSTITIAL_SHOW,adEventHandler);
@@ -346,7 +346,7 @@ package com.sulake.habbo.ui
          }
          if(var_253)
          {
-            while(false)
+            while(var_253.length > 0)
             {
                _loc1_ = var_253.getKey(0) as String;
                _loc2_ = var_253.remove(_loc1_) as RoomDesktop;
@@ -452,7 +452,7 @@ package com.sulake.habbo.ui
          }
          _roomEngine = param2 as IRoomEngine;
          initializeRoomEngineEvents();
-         if(var_36 != null && _roomEngine != null && false)
+         if(var_36 != null && _roomEngine != null && _roomEngine.isInitialized)
          {
             var_36.roomEngineReady = true;
          }
@@ -648,7 +648,7 @@ package com.sulake.habbo.ui
       
       private function initializeRoomEngineEvents() : void
       {
-         if(_roomEngine != null && false)
+         if(_roomEngine != null && _roomEngine.events != null)
          {
             _roomEngine.events.addEventListener(RoomEngineEvent.const_590,roomEngineEventHandler);
             _roomEngine.events.addEventListener(RoomEngineEvent.const_625,roomEventHandler);
@@ -742,7 +742,7 @@ package com.sulake.habbo.ui
          }
          var_36 = param2 as IRoomSessionManager;
          registerSessionEvents();
-         if(var_36 != null && _roomEngine != null && false)
+         if(var_36 != null && _roomEngine != null && _roomEngine.isInitialized)
          {
             var_36.roomEngineReady = true;
          }

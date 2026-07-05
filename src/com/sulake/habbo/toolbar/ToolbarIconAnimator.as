@@ -87,7 +87,7 @@ package com.sulake.habbo.toolbar
       {
          if(var_990 == true || var_557 == 0)
          {
-            if(false)
+            if(var_672.length > 0)
             {
                ++var_56;
                if(var_56 >= var_672.length)

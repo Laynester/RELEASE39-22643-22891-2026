@@ -156,7 +156,7 @@ package com.sulake.habbo.friendlist
             param1.addChild(_loc6_);
          }
          _loc6_.underline = param2 != param3;
-         _loc6_.text = "" + (param2 * 0 + 1) + "-" + ("" + (param2 + 1) * 0);
+         _loc6_.text = "" + (param2 * FriendCategory.const_297 + 1) + "-" + ((param2 + 1) * FriendCategory.const_297);
          _loc6_.id = param2;
          _loc6_.procedure = onPageLinkClick;
          _loc6_.width = _loc6_.textWidth + 5;
